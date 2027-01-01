@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>一盏心灯 · 共愿新岁</title>
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- QRious CDN（现场生成可扫描二维码） -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
@@ -103,15 +103,6 @@
       animation: fadeUp 0.45s ease-out forwards;
     }
 
-    /* 回向光波扩散动画 */
-    @keyframes rippleExpand {
-      0% { transform: scale(0.65); opacity: 0.65; }
-      100% { transform: scale(1.45); opacity: 0; }
-    }
-    .animate-ripple {
-      animation: rippleExpand 4.8s ease-out infinite;
-    }
-
     /* 仅电脑大屏显示四首轻音乐播放器，手机端自动隐藏 */
     @media (max-width: 767px) {
       #bgmPlayerBox { display: none !important; }
@@ -126,7 +117,8 @@
 <body class="parchment-bg min-h-screen flex flex-col selection:bg-goldLight/25">
 
   <!-- ==================== 顶部极简导航栏 ==================== -->
-  <header id="top-nav" class="sticky top-0 z-40 backdrop-blur-md bg-parchment/90 border-b border-gold/15 transition-colors duration-500">
+  <header id="top-nav" class="sticky top-0 z-40 backdrop-blur-md border-b transition-colors duration-500"
+    style="background-color: rgba(251, 246, 236, 0.92); border-color: rgba(217, 119, 6, 0.15);">
     <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
       <!-- 品牌标识 -->
       <div class="flex items-center gap-2.5 min-w-0">
@@ -143,7 +135,7 @@
       </div>
 
       <!-- 视角切换器（?mode=join 时隐藏） -->
-      <div id="view-switcher" class="flex items-center p-1 rounded-full bg-cream border border-gold/20 text-xs shrink-0">
+      <div id="view-switcher" class="flex items-center p-1 rounded-full bg-cream border border-gold/20 text-xs shrink-0 transition-colors duration-500">
         <button id="tab-participant" onclick="switchView('participant')"
           class="px-3 py-1.5 rounded-full font-medium transition-all bg-gold text-white shadow-sm">
           参与伙伴端
@@ -390,26 +382,32 @@
       </div>
     </section>
 
-    <!-- ===== 阶段 4 (stage4)：聚灯 · 圆满回向（从自己散播到全世界） ===== -->
+    <!-- ===== 阶段 4 (stage4)：聚灯 · 圆满回向（一盏灯点燃千盏灯） ===== -->
     <section id="p-stage-4" class="hidden animate-fade-up">
-      <div class="night-candle-bg text-parchment rounded-3xl p-5 sm:p-6 border border-goldLight/30 shadow-xl text-center overflow-hidden">
-        <p class="font-serif text-xs tracking-[0.25em] text-goldLight/90 mb-3">聚灯 · 圆满回向</p>
-
-        <!-- 具体化四层散播 SVG 画面 -->
-        <div id="p4-dedication-visual" class="w-full max-w-[300px] aspect-square mx-auto flex items-center justify-center my-1"></div>
-
-        <p id="p4-ded-badge" class="inline-block px-3 py-1 rounded-full bg-gold/25 border border-goldLight/35 text-goldLight text-xs tracking-wider mb-2"></p>
-        <p id="p4-ded-text" class="font-serif text-sm sm:text-base text-parchment/95 leading-relaxed min-h-[3.5rem] mb-4 px-1"></p>
-
-        <!-- 4 层指示与本地体验点击切换 -->
-        <div class="flex flex-wrap items-center justify-center gap-1.5 mb-5">
-          <button onclick="participantSelectDedStep(1)" id="p4-step-1" class="px-2.5 py-1 rounded-full text-[11px] bg-gold text-white transition">1 自己</button>
-          <button onclick="participantSelectDedStep(2)" id="p4-step-2" class="px-2.5 py-1 rounded-full text-[11px] bg-white/10 text-parchment/80 transition">2 伙伴</button>
-          <button onclick="participantSelectDedStep(3)" id="p4-step-3" class="px-2.5 py-1 rounded-full text-[11px] bg-white/10 text-parchment/80 transition">3 家人</button>
-          <button onclick="participantSelectDedStep(4)" id="p4-step-4" class="px-2.5 py-1 rounded-full text-[11px] bg-white/10 text-parchment/80 transition">4 全世界</button>
+      <div class="night-candle-bg text-parchment rounded-3xl p-4 sm:p-5 border border-goldLight/30 shadow-xl text-center overflow-hidden">
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <span class="font-serif text-xs tracking-[0.2em] text-goldLight/90">聚灯 · 圆满回向</span>
+          <span id="p4-lamp-counter" class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/20 border border-goldLight/30 text-goldLight font-serif">1 盏心灯</span>
         </div>
 
-        <div class="bg-white/5 rounded-2xl p-3.5 border border-goldLight/20 font-serif text-xs text-parchment/85 leading-loose">
+        <!-- 手机端「一盏灯点燃千盏灯」实时画布 -->
+        <div class="relative w-full h-[250px] rounded-2xl border border-goldLight/25 overflow-hidden bg-[#120b06] mb-3.5 shadow-inner">
+          <canvas id="p4-thousand-canvas" class="w-full h-full block cursor-pointer"></canvas>
+          <span class="pointer-events-none absolute bottom-2 right-2.5 text-[10px] text-parchment/45">轻触画面传递微光</span>
+        </div>
+
+        <p id="p4-ded-badge" class="inline-block px-3 py-1 rounded-full bg-gold/25 border border-goldLight/35 text-goldLight text-xs tracking-wider mb-2"></p>
+        <p id="p4-ded-text" class="font-serif text-sm text-parchment/95 leading-relaxed min-h-[3.5rem] mb-3.5 px-1"></p>
+
+        <!-- 4 层指示与本地体验点击切换 -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 mb-4">
+          <button onclick="participantSelectDedStep(1)" id="p4-step-1" class="px-2.5 py-1 rounded-full text-[11px] bg-gold text-white transition">1. 照亮自己</button>
+          <button onclick="participantSelectDedStep(2)" id="p4-step-2" class="px-2.5 py-1 rounded-full text-[11px] bg-white/10 text-parchment/80 transition">2. 温暖伙伴</button>
+          <button onclick="participantSelectDedStep(3)" id="p4-step-3" class="px-2.5 py-1 rounded-full text-[11px] bg-white/10 text-parchment/80 transition">3. 祝福家人</button>
+          <button onclick="participantSelectDedStep(4)" id="p4-step-4" class="px-2.5 py-1 rounded-full text-[11px] bg-white/10 text-parchment/80 transition">4. 一灯燃千灯</button>
+        </div>
+
+        <div class="bg-white/5 rounded-2xl p-3 border border-goldLight/20 font-serif text-xs text-parchment/85 leading-relaxed">
           愿以此功德，庄严佛净土；上报四重恩，下济三途苦；<br/>
           愿新岁和平安宁，万物吉祥自在。
         </div>
@@ -424,7 +422,7 @@
     <canvas id="embers-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
     <!-- 大屏顶部状态栏 -->
-    <div class="relative z-10 max-w-6xl w-full mx-auto px-6 pt-6 pb-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-6 pt-5 pb-2.5 flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="text-center sm:text-left">
         <h2 id="screen-title" class="font-serif text-2xl sm:text-3xl font-semibold tracking-wider text-goldLight">
           阶段一 · 静心：写给自己的祝福
@@ -436,14 +434,14 @@
 
       <!-- 实时统计胶囊 -->
       <div class="flex items-center gap-4 px-5 py-2 rounded-full bg-white/5 border border-goldLight/25 backdrop-blur-md text-xs sm:text-sm">
-        <span id="screen-stat-primary" class="text-parchment/90">已点亮 <strong id="stat-lit-num" class="text-goldLight font-serif text-lg mx-0.5">0</strong> 盏心灯</span>
+        <span class="text-parchment/90">已点亮 <strong id="stat-lit-num" class="text-goldLight font-serif text-lg mx-0.5">0</strong> 盏心灯</span>
         <span class="text-white/20">|</span>
         <span class="text-parchment/85">已送出 <strong id="stat-blessed-num" class="text-goldLight font-serif text-lg mx-0.5">0 / 0</strong> 份祝福</span>
       </div>
     </div>
 
     <!-- 大屏主舞台 -->
-    <div class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-6 py-3 pb-36 overflow-y-auto flex flex-col">
+    <div class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-6 py-2 pb-36 overflow-y-auto flex flex-col">
 
       <!-- 阶段 1 & 2：漂浮心灯天空墙 -->
       <div id="screen-panel-wall" class="flex-1">
@@ -467,25 +465,44 @@
         <div id="screen-share-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
       </div>
 
-      <!-- 阶段 4：聚灯 · 圆满回向（四层从自己散播到全世界） -->
-      <div id="screen-panel-dedication" class="hidden flex-1 flex flex-col items-center justify-between text-center py-1">
-        <div id="s4-dedication-visual" class="w-full max-w-[380px] aspect-square max-h-[46vh] mx-auto flex items-center justify-center"></div>
+      <!-- 阶段 4：聚灯 · 圆满回向（一盏灯点燃千盏灯实时画布） -->
+      <div id="screen-panel-dedication" class="hidden flex-1 flex flex-col items-center justify-between text-center gap-2.5">
+        <!-- 宽屏传灯主画布 -->
+        <div class="relative w-full max-w-4xl h-[44vh] min-h-[280px] rounded-3xl border border-goldLight/25 overflow-hidden bg-[#120b06] shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
+          <canvas id="s4-thousand-canvas" class="w-full h-full block cursor-pointer"></canvas>
+          <div id="s4-lamp-counter"
+            class="pointer-events-none absolute top-3.5 right-4 px-3.5 py-1 rounded-full bg-black/45 border border-goldLight/35 backdrop-blur-md text-xs sm:text-sm font-serif text-goldLight tracking-wider">
+            1 盏心灯
+          </div>
+          <span class="pointer-events-none absolute bottom-2.5 right-4 text-[11px] text-parchment/45">点击画布任意处可轻扬一圈暖光涟漪</span>
+        </div>
 
-        <div class="max-w-3xl w-full mt-2">
-          <p id="s4-ded-badge" class="inline-block px-3.5 py-1 rounded-full bg-gold/25 border border-goldLight/35 text-goldLight text-xs tracking-widest mb-2"></p>
-          <p id="s4-ded-text" class="font-serif text-lg sm:text-2xl text-parchment/95 leading-relaxed min-h-[3.2rem] mb-4"></p>
+        <!-- 下方回向文案与步进控制 -->
+        <div class="max-w-4xl w-full">
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-1.5">
+            <span id="s4-ded-badge" class="inline-block px-3.5 py-0.5 rounded-full bg-gold/25 border border-goldLight/35 text-goldLight text-xs tracking-widest"></span>
+          </div>
+          <p id="s4-ded-text" class="font-serif text-base sm:text-xl text-parchment/95 leading-relaxed min-h-[2.6rem] mb-2.5 px-2"></p>
 
-          <!-- 主持人四层步进 & 自动渐进扩散控制 -->
-          <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+          <!-- 主持人四层步进 & 自动渐进扩散 & 重播控制 -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-2.5">
             <button onclick="hostSetDedStep(1)" id="s4-step-1" class="px-3.5 py-1.5 rounded-full text-xs bg-gold text-white transition">1. 照亮自己</button>
             <button onclick="hostSetDedStep(2)" id="s4-step-2" class="px-3.5 py-1.5 rounded-full text-xs bg-white/10 text-parchment/85 hover:bg-white/20 transition">2. 温暖伙伴</button>
             <button onclick="hostSetDedStep(3)" id="s4-step-3" class="px-3.5 py-1.5 rounded-full text-xs bg-white/10 text-parchment/85 hover:bg-white/20 transition">3. 祝福家人</button>
-            <button onclick="hostSetDedStep(4)" id="s4-step-4" class="px-3.5 py-1.5 rounded-full text-xs bg-white/10 text-parchment/85 hover:bg-white/20 transition">4. 散播世界</button>
+            <button onclick="hostSetDedStep(4)" id="s4-step-4" class="px-3.5 py-1.5 rounded-full text-xs bg-white/10 text-parchment/85 hover:bg-white/20 transition">4. 一灯燃千灯</button>
             <button onclick="toggleAutoDedication()" id="btn-auto-ded"
               class="px-4 py-1.5 rounded-full text-xs border border-goldLight/45 bg-goldLight/15 text-goldLight hover:bg-goldLight/25 transition">
               ▶ 自动渐进扩散
             </button>
+            <button onclick="replayThousandLamps()"
+              class="px-3.5 py-1.5 rounded-full text-xs border border-white/20 bg-white/8 text-parchment/90 hover:bg-white/15 transition">
+              ✨ 重播传灯
+            </button>
           </div>
+
+          <p class="font-serif text-xs sm:text-sm text-parchment/70 tracking-wider">
+            愿以此功德，庄严佛净土；上报四重恩，下济三途苦；愿新岁和平安宁，万物吉祥自在。
+          </p>
         </div>
       </div>
 
@@ -631,7 +648,7 @@
   <script>
     // =========================================================================
     // 1. Google Apps Script 云端同步链接配置（留空自动启用本地体验模式）
-    //    部署好 Google 表格脚本后，把得到的以 /exec 结尾的链接粘贴到下方引号内：
+    //    请把你部署好的 Google 表格 Web App 链接（以 /exec 结尾）粘贴到下方引号内：
     // =========================================================================
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwiAbUyXO-JjLCTeD51-WIu-ksD3jtK9D5XADDcBvQPOeXVfy6qPleu3x_YqvB-lLw6Xg/exec";
 
@@ -736,17 +753,9 @@
         }
       });
 
-      nextBtn.addEventListener('click', () => {
-        loadTrack(bgmIndex + 1, true);
-      });
-
-      audio.addEventListener('ended', () => {
-        loadTrack(bgmIndex + 1, true);
-      });
-
-      volSlider.addEventListener('input', () => {
-        audio.volume = parseFloat(volSlider.value);
-      });
+      nextBtn.addEventListener('click', () => loadTrack(bgmIndex + 1, true));
+      audio.addEventListener('ended', () => loadTrack(bgmIndex + 1, true));
+      volSlider.addEventListener('input', () => { audio.volume = parseFloat(volSlider.value); });
     }
 
     // =========================================================================
@@ -807,7 +816,6 @@
           const alreadyPaired = db.lanterns.length >= 2 && db.lanterns.every(l => l.targetId);
           if (!alreadyPaired) performDerangement(db.lanterns);
         }
-        // 本地体验模式贴心辅助：单人彩排进入阶段 3 时，若自己还没收到祝福，自动补一条温暖回赠
         if (nextStage === 'stage3' && state.myId) {
           const mine = db.lanterns.find(l => l.id === state.myId);
           if (mine && !mine.blessingText) {
@@ -880,14 +888,20 @@
     function applyState(data, force = false) {
       if (!data || !Array.isArray(data.lanterns)) return;
       const stageChanged = data.stage !== state.stage;
-      const stepChanged = Number(data.dedicationStep || 1) !== state.dedicationStep;
+      const newDedStep = Number(data.dedicationStep) || 1;
+      const stepChanged = newDedStep !== state.dedicationStep;
 
       state.stage = data.stage || 'stage1';
-      state.dedicationStep = Number(data.dedicationStep) || 1;
+      state.dedicationStep = newDedStep;
       state.lanterns = data.lanterns;
 
       if (stageChanged && state.stage !== 'stage1') state.isEditingWish = false;
       if (stageChanged && state.stage !== 'stage4') stopAutoDedication();
+
+      // 同步驱动「一盏灯点燃千盏灯」引擎
+      if (state.stage === 'stage4') {
+        thousandEngine.setStep(state.dedicationStep, stageChanged);
+      }
 
       if (state.view === 'screen') {
         renderScreenView();
@@ -911,7 +925,6 @@
       }, 3500);
     }
 
-    // 跨标签页本地同步（本地体验模式）
     window.addEventListener('storage', (e) => {
       if (!API_URL && e.key === LOCAL_DB_KEY) {
         applyState(readLocalDB(), false);
@@ -1086,7 +1099,8 @@
 
       // Stage 4
       if (sNum === 4) {
-        renderDedicationVisuals();
+        renderDedicationCopyUI();
+        thousandEngine.resize();
       }
     }
 
@@ -1163,7 +1177,7 @@
     };
 
     // =========================================================================
-    // 7. 视角切换与大屏渲染
+    // 7. 视角切换（含大屏顶栏深色暖调修复）与大屏渲染
     // =========================================================================
     window.switchView = (v) => {
       if (IS_JOIN_MODE) v = 'participant';
@@ -1174,28 +1188,35 @@
       const tabP = document.getElementById('tab-participant');
       const tabS = document.getElementById('tab-screen');
       const nav = document.getElementById('top-nav');
+      const switcher = document.getElementById('view-switcher');
       const title = document.getElementById('nav-title');
       const pill = document.getElementById('nav-mode-pill');
 
       if (v === 'participant') {
         pView.classList.remove('hidden');
         sView.classList.add('hidden');
+        nav.style.backgroundColor = 'rgba(251, 246, 236, 0.92)';
+        nav.style.borderColor = 'rgba(217, 119, 6, 0.15)';
+        switcher.className = 'flex items-center p-1 rounded-full bg-cream border border-gold/20 text-xs shrink-0 transition-colors duration-500';
         tabP.className = 'px-3 py-1.5 rounded-full font-medium transition-all bg-gold text-white shadow-sm';
         tabS.className = 'px-3 py-1.5 rounded-full font-medium transition-all text-woodSoft hover:text-wood';
-        nav.className = 'sticky top-0 z-40 backdrop-blur-md bg-parchment/90 border-b border-gold/15 transition-colors duration-500';
         title.className = 'font-serif font-semibold text-sm sm:text-base text-wood truncate leading-tight';
         pill.className = 'text-[10px] sm:text-[11px] text-woodSoft truncate';
         renderParticipantView();
       } else {
         pView.classList.add('hidden');
         sView.classList.remove('hidden');
+        // 修复：直接设置深暖色半透明顶栏与暗色切换胶囊，彻底消除投影顶部白条
+        nav.style.backgroundColor = 'rgba(26, 18, 11, 0.94)';
+        nav.style.borderColor = 'rgba(245, 158, 11, 0.2)';
+        switcher.className = 'flex items-center p-1 rounded-full bg-white/10 border border-goldLight/25 text-xs shrink-0 transition-colors duration-500';
         tabS.className = 'px-3 py-1.5 rounded-full font-medium transition-all bg-gold text-white shadow-sm';
-        tabP.className = 'px-3 py-1.5 rounded-full font-medium transition-all text-parchment/75 hover:text-white';
-        nav.className = 'sticky top-0 z-40 backdrop-blur-md bg-[#1a120b]/92 border-b border-goldLight/15 transition-colors duration-500';
+        tabP.className = 'px-3 py-1.5 rounded-full font-medium transition-all text-parchment/80 hover:text-white';
         title.className = 'font-serif font-semibold text-sm sm:text-base text-goldLight truncate leading-tight';
         pill.className = 'text-[10px] sm:text-[11px] text-parchment/60 truncate';
         renderScreenView();
         resizeEmbersCanvas();
+        if (state.stage === 'stage4') thousandEngine.resize();
       }
     };
 
@@ -1204,7 +1225,7 @@
         stage1: ['阶段一 · 静心：写给自己的祝福', '静心三次深呼吸，点亮属于自己的新年心灯'],
         stage2: ['阶段二 · 结缘：随机写给别人的祝福', '善缘流动中，先看见大家的愿心，再为有缘伙伴添一分暖'],
         stage3: ['阶段三 · 领受：直接大组分享', '大家围圈分享自己的心愿与收到伙伴祝福时的触动'],
-        stage4: ['阶段四 · 聚灯：圆满回向', '将这盏心灯的微光，从自己缓缓散播到伙伴、家人与全世界']
+        stage4: ['阶段四 · 聚灯：圆满回向', '一盏灯点燃千盏灯 · 灯灯相传，将微光散播到全世界']
       };
       document.getElementById('screen-title').textContent = meta[state.stage][0];
       document.getElementById('screen-subtitle').textContent = meta[state.stage][1];
@@ -1273,9 +1294,10 @@
         `).join('');
       }
 
-      // Stage 4 回向
+      // Stage 4 一灯燃千灯
       if (state.stage === 'stage4') {
-        renderDedicationVisuals();
+        renderDedicationCopyUI();
+        thousandEngine.resize();
       }
     }
 
@@ -1303,7 +1325,12 @@
       }
       try {
         await postAction({ action: 'setStage', stage: nextStage });
-        const labels = { stage1: '阶段一 · 写给自己', stage2: '阶段二 · 随机互祝（已完成配对）', stage3: '阶段三 · 大组分享', stage4: '阶段四 · 圆满回向' };
+        const labels = {
+          stage1: '阶段一 · 写给自己',
+          stage2: '阶段二 · 随机互祝（已完成配对）',
+          stage3: '阶段三 · 大组分享',
+          stage4: '阶段四 · 圆满回向（一灯燃千灯）'
+        };
         showToast('已切换至：' + labels[nextStage]);
       } catch (e) {
         showToast('切换阶段失败，请重试');
@@ -1332,117 +1359,408 @@
     };
 
     // =========================================================================
-    // 8. 阶段四：从自己散播到全世界的具体化 4 层 SVG 回向动画
+    // 8. 阶段四升级引擎：一盏灯点燃千盏灯（HTML5 Canvas 60fps 传灯动画）
     // =========================================================================
     const DEDICATION_COPY = {
       1: {
         badge: '第一念 · 照亮自己',
-        text: '第一念 · 照亮自己：愿我身心安稳，常怀温和与清明。'
+        text: '第一念 · 照亮自己：点亮心中这一盏微光，愿我身心安稳，常怀温和与清明。'
       },
       2: {
         badge: '第二念 · 温暖伙伴',
-        text: '第二念 · 温暖伙伴：愿同行的每一位伙伴，平安喜乐，善愿皆成。'
+        text: '第二念 · 温暖伙伴：一灯燃十灯，愿同行的每一位伙伴，平安喜乐，善愿皆成。'
       },
       3: {
         badge: '第三念 · 祝福家人',
-        text: '第三念 · 祝福家人：愿父母、家人与所有亲友，健康自在，常沐暖阳。'
+        text: '第三念 · 祝福家人：灯灯相传，愿父母、家人与所有亲友，健康自在，常沐暖阳。'
       },
       4: {
-        badge: '第四念 · 散播世界',
-        text: '第四念 · 散播世界：愿这盏心灯的微光，跨越山海，回向全世界与一切众生，愿人间平安，新岁吉祥。'
+        badge: '第四念 · 一灯燃千灯',
+        text: '第四念 · 一灯燃千灯：光光相映，无尽绵延，愿这千灯微光回向全世界与一切众生，愿人间平安，新岁吉祥。'
       }
     };
 
-    function buildDedicationSVG(step) {
-      // 伙伴光点环（Layer 2+）
-      const companions = Array.from({ length: 8 }, (_, i) => {
-        const ang = (i / 8) * Math.PI * 2;
-        const x = 160 + Math.cos(ang) * 68;
-        const y = 160 + Math.sin(ang) * 68;
-        return `
-          <line x1="160" y1="160" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#f59e0b" stroke-opacity="0.28" stroke-width="1"/>
-          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#f59e0b" fill-opacity="0.32"/>
-          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#fffbeb"/>
-        `;
-      }).join('');
+    const thousandEngine = (() => {
+      // 预渲染离屏心灯贴图（极速绘制 1,000 盏灯保持 60fps 丝滑）
+      function createLanternSprite(size) {
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const c = off.getContext('2d');
+        const cx = size / 2;
+        const cy = size / 2;
 
-      // 家人亲友光环（Layer 3+）
-      const familyDots = Array.from({ length: 12 }, (_, i) => {
-        const ang = (i / 12) * Math.PI * 2 + 0.25;
-        const x = 160 + Math.cos(ang) * 106;
-        const y = 160 + Math.sin(ang) * 106;
-        return `
-          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#fbbf24" fill-opacity="0.28"/>
-          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="#fef3c7"/>
-        `;
-      }).join('');
+        // 外层暖金柔和光晕
+        const halo = c.createRadialGradient(cx, cy, size * 0.04, cx, cy, size * 0.48);
+        halo.addColorStop(0, 'rgba(255, 250, 230, 0.98)');
+        halo.addColorStop(0.22, 'rgba(253, 224, 130, 0.72)');
+        halo.addColorStop(0.55, 'rgba(245, 158, 11, 0.24)');
+        halo.addColorStop(1, 'rgba(217, 119, 6, 0)');
+        c.fillStyle = halo;
+        c.beginPath();
+        c.arc(cx, cy, size * 0.48, 0, Math.PI * 2);
+        c.fill();
 
-      return `
-        <svg viewBox="0 0 320 320" class="w-full h-full overflow-visible">
-          <defs>
-            <radialGradient id="coreWarmGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95"/>
-              <stop offset="40%" stop-color="#f59e0b" stop-opacity="0.55"/>
-              <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="earthGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.18"/>
-              <stop offset="75%" stop-color="#d97706" stop-opacity="0.08"/>
-              <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
+        // 温暖泪滴状灯焰
+        c.fillStyle = 'rgba(254, 243, 199, 0.92)';
+        c.beginPath();
+        c.moveTo(cx, cy - size * 0.16);
+        c.quadraticCurveTo(cx + size * 0.09, cy - size * 0.02, cx, cy + size * 0.1);
+        c.quadraticCurveTo(cx - size * 0.09, cy - size * 0.02, cx, cy - size * 0.16);
+        c.fill();
 
-          <!-- 第 4 层：极简暖金地球与向外扩散的光波 -->
-          <g style="opacity:${step >= 4 ? 1 : 0};transition:opacity 0.9s ease;">
-            <circle cx="160" cy="160" r="146" fill="url(#earthGlow)"/>
-            <circle cx="160" cy="160" r="128" fill="none" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.4"/>
-            <ellipse cx="160" cy="160" rx="58" ry="128" fill="none" stroke="#f59e0b" stroke-opacity="0.26" stroke-width="1"/>
-            <ellipse cx="160" cy="160" rx="102" ry="128" fill="none" stroke="#f59e0b" stroke-opacity="0.22" stroke-width="1"/>
-            <ellipse cx="160" cy="112" rx="118" ry="18" fill="none" stroke="#f59e0b" stroke-opacity="0.24" stroke-width="1"/>
-            <ellipse cx="160" cy="160" rx="128" ry="22" fill="none" stroke="#f59e0b" stroke-opacity="0.28" stroke-width="1"/>
-            <ellipse cx="160" cy="208" rx="118" ry="18" fill="none" stroke="#f59e0b" stroke-opacity="0.24" stroke-width="1"/>
-            <!-- 环绕地球的微光心灯 -->
-            <circle cx="38" cy="96" r="3" fill="#fef3c7" opacity="0.85"/>
-            <circle cx="284" cy="108" r="3.2" fill="#fef3c7" opacity="0.85"/>
-            <circle cx="268" cy="242" r="2.8" fill="#fde68a" opacity="0.8"/>
-            <circle cx="56" cy="236" r="2.6" fill="#fde68a" opacity="0.8"/>
-          </g>
+        // 象牙白高亮灯芯
+        c.fillStyle = '#ffffff';
+        c.beginPath();
+        c.arc(cx, cy + size * 0.01, size * 0.045, 0, Math.PI * 2);
+        c.fill();
 
-          <!-- 第 3 层：家人与亲友光环 -->
-          <g style="opacity:${step >= 3 ? 1 : 0};transition:opacity 0.9s ease;">
-            <circle cx="160" cy="160" r="106" fill="none" stroke="#fbbf24" stroke-opacity="0.28" stroke-dasharray="4 5" stroke-width="1.2"/>
-            ${familyDots}
-          </g>
+        return off;
+      }
 
-          <!-- 第 2 层：身边伙伴光环 -->
-          <g style="opacity:${step >= 2 ? 1 : 0};transition:opacity 0.9s ease;">
-            <circle cx="160" cy="160" r="68" fill="none" stroke="#f59e0b" stroke-opacity="0.32" stroke-width="1.2"/>
-            ${companions}
-          </g>
+      const spriteMain = createLanternSprite(96);
+      const spriteSmall = createLanternSprite(32);
 
-          <!-- 柔和脉动光波 -->
-          <circle cx="160" cy="160" r="${step === 1 ? 42 : step === 2 ? 72 : step === 3 ? 106 : 128}"
-            fill="none" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1.5"
-            style="transform-origin:160px 160px;" class="animate-ripple"/>
+      // 归一化坐标 (nx, ny ∈ [-0.5, 0.5]) 的 1,000 盏灯网络
+      const lamps = [];
+      const sparks = [];
+      const ripples = [];
+      let currentStep = 1;
+      let displayedCount = 1;
+      let time = 0;
 
-          <!-- 第 1 层：正中央温暖呼吸的自心灯 -->
-          <circle cx="160" cy="160" r="46" fill="url(#coreWarmGlow)" style="transform-origin:160px 160px;" class="animate-breathe"/>
-          <path d="M160 134C153 145 147 151 147 161C147 168 152.8 174 160 174C167.2 174 173 168 173 161C173 151 167 145 160 134Z"
-            fill="#f59e0b" fill-opacity="0.5" stroke="#fde68a" stroke-width="1.5"/>
-          <circle cx="160" cy="160" r="6.5" fill="#fffbeb"/>
-        </svg>
-      `;
-    }
+      // 生成 4 层结构化 + 自然有机分布的 1,000 盏灯
+      function buildLampNetwork() {
+        lamps.length = 0;
 
-    function renderDedicationVisuals() {
+        // Tier 1: 正中央第 1 盏自心灯
+        lamps.push({
+          tier: 1, nx: 0, ny: 0, size: 1.0,
+          lit: true, alpha: 1, targetLit: true, igniteAt: 0,
+          phase: 0, driftR: 0, boost: 0, parentIdx: -1
+        });
+
+        // Tier 2: 12 盏伙伴心灯（优雅环绕）
+        for (let i = 0; i < 12; i++) {
+          const ang = (i / 12) * Math.PI * 2 - Math.PI / 2;
+          const rx = 0.145 + (i % 2) * 0.02;
+          const ry = 0.175 + (i % 2) * 0.02;
+          lamps.push({
+            tier: 2,
+            nx: Math.cos(ang) * rx,
+            ny: Math.sin(ang) * ry,
+            size: 0.52 + (i % 3) * 0.04,
+            lit: false, alpha: 0, targetLit: false, igniteAt: 0,
+            phase: i * 0.7, driftR: 0.004, boost: 0, parentIdx: 0
+          });
+        }
+
+        // Tier 3: 65 盏家人与亲友心灯（中层错落扩散）
+        for (let i = 0; i < 65; i++) {
+          const ang = (i / 65) * Math.PI * 2 + (Math.sin(i * 12.7) * 0.18);
+          const dist = 0.21 + ((i * 37) % 100) / 100 * 0.17;
+          lamps.push({
+            tier: 3,
+            nx: Math.cos(ang) * dist * 1.15,
+            ny: Math.sin(ang) * dist * 0.92,
+            size: 0.28 + ((i * 17) % 10) * 0.015,
+            lit: false, alpha: 0, targetLit: false, igniteAt: 0,
+            phase: i * 1.1, driftR: 0.005, boost: 0,
+            parentIdx: 1 + (i % 12)
+          });
+        }
+
+        // Tier 4: 922 盏远近交错的千灯灯海（总计刚好 1,000 盏）
+        for (let i = 0; i < 922; i++) {
+          // 黄金角螺旋 + 柔和随机抖动，铺满整片画布且自然不机械
+          const frac = (i + 1) / 922;
+          const ang = i * 2.3999632 + Math.sin(i * 7.3) * 0.25;
+          const r = 0.06 + Math.pow(frac, 0.54) * 0.56;
+          let nx = Math.cos(ang) * r * 1.12;
+          let ny = Math.sin(ang) * r * 0.88;
+          // 限制在画布内并带轻微边缘舒展
+          nx = Math.max(-0.485, Math.min(0.485, nx));
+          ny = Math.max(-0.47, Math.min(0.47, ny));
+          const isMid = i % 7 === 0;
+          lamps.push({
+            tier: 4,
+            nx, ny,
+            size: isMid ? (0.19 + (i % 4) * 0.025) : (0.09 + (i % 5) * 0.018),
+            lit: false, alpha: 0, targetLit: false, igniteAt: 0,
+            phase: (i * 0.618) % (Math.PI * 2),
+            driftR: isMid ? 0.004 : 0.0025,
+            boost: 0,
+            parentIdx: 13 + (i % 65)
+          });
+        }
+      }
+
+      function spawnSpark(fromLamp, toLamp, duration) {
+        if (sparks.length > 140) return;
+        const midX = (fromLamp.nx + toLamp.nx) / 2 + (Math.random() - 0.5) * 0.08;
+        const midY = (fromLamp.ny + toLamp.ny) / 2 - 0.04 + (Math.random() - 0.5) * 0.06;
+        sparks.push({
+          x0: fromLamp.nx, y0: fromLamp.ny,
+          cx: midX, cy: midY,
+          x1: toLamp.nx, y1: toLamp.ny,
+          t: 0, dur: duration || (0.65 + Math.random() * 0.45)
+        });
+      }
+
+      function triggerRipple(nx, ny, maxR = 0.28) {
+        ripples.push({ nx, ny, r: 0.01, maxR, alpha: 0.75 });
+        // 点亮/增亮涟漪附近的灯
+        for (let i = 0; i < lamps.length; i++) {
+          const l = lamps[i];
+          if (!l.lit) continue;
+          const d = Math.hypot(l.nx - nx, l.ny - ny);
+          if (d < 0.16) l.boost = Math.min(1, l.boost + (1 - d / 0.16) * 0.9);
+        }
+      }
+
+      function setStep(step, resetAll = false) {
+        const prev = currentStep;
+        currentStep = Math.max(1, Math.min(4, Number(step) || 1));
+
+        if (resetAll || currentStep < prev) {
+          sparks.length = 0;
+          for (let i = 0; i < lamps.length; i++) {
+            const l = lamps[i];
+            const shouldLit = l.tier <= currentStep;
+            l.targetLit = shouldLit;
+            l.lit = shouldLit;
+            l.alpha = shouldLit ? 1 : 0;
+            l.igniteAt = 0;
+          }
+          triggerRipple(0, 0, 0.22);
+          return;
+        }
+
+        // 向上递增时触发波浪式链式点燃
+        const now = time;
+        for (let i = 0; i < lamps.length; i++) {
+          const l = lamps[i];
+          if (l.tier <= currentStep && !l.targetLit) {
+            l.targetLit = true;
+            const dist = Math.hypot(l.nx, l.ny);
+            if (l.tier === 2) {
+              const delay = (i - 1) * 0.09;
+              l.igniteAt = now + delay + 0.55;
+              spawnSpark(lamps[0], l, 0.55 + delay);
+            } else if (l.tier === 3) {
+              const delay = dist * 2.2 + Math.random() * 0.5;
+              l.igniteAt = now + delay + 0.5;
+              if (i % 2 === 0) spawnSpark(lamps[l.parentIdx], l, 0.65);
+            } else {
+              // Tier 4 千灯链式波浪：由内向外在 ~3.8 秒内燃遍全屏
+              const delay = dist * 4.8 + Math.random() * 0.95;
+              l.igniteAt = now + delay;
+              if (i % 14 === 0) spawnSpark(lamps[l.parentIdx], l, 0.75 + Math.random() * 0.4);
+            }
+          }
+        }
+        triggerRipple(0, 0, currentStep === 4 ? 0.65 : 0.32);
+      }
+
+      function replay() {
+        sparks.length = 0;
+        for (let i = 1; i < lamps.length; i++) {
+          lamps[i].lit = false;
+          lamps[i].targetLit = false;
+          lamps[i].alpha = 0;
+          lamps[i].igniteAt = 0;
+        }
+        const target = currentStep;
+        currentStep = 1;
+        setStep(target, false);
+      }
+
+      function resizeCanvasEl(canvas) {
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+      }
+
+      function resize() {
+        resizeCanvasEl(document.getElementById('s4-thousand-canvas'));
+        resizeCanvasEl(document.getElementById('p4-thousand-canvas'));
+      }
+
+      function drawToCanvas(canvas, dt) {
+        if (!canvas || canvas.width === 0 || canvas.height === 0) return;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+        const cx = W / 2;
+        const cy = H / 2;
+        const unit = Math.min(W, H);
+
+        // 1. 禅意深暖夜背景 + 随层数增强的中央暖光晕
+        ctx.fillStyle = '#120b06';
+        ctx.fillRect(0, 0, W, H);
+
+        const ambientR = unit * (0.35 + currentStep * 0.16);
+        const bgGlow = ctx.createRadialGradient(cx, cy, unit * 0.02, cx, cy, ambientR);
+        bgGlow.addColorStop(0, `rgba(245, 158, 11, ${0.14 + currentStep * 0.03})`);
+        bgGlow.addColorStop(0.55, 'rgba(180, 83, 9, 0.07)');
+        bgGlow.addColorStop(1, 'rgba(18, 11, 6, 0)');
+        ctx.fillStyle = bgGlow;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. 层级 2 时绘制极细微的金色连线（中心 -> 12 伙伴灯）
+        if (currentStep >= 2) {
+          const lineOpacity = currentStep === 2 ? 0.22 : (currentStep === 3 ? 0.11 : 0.05);
+          ctx.strokeStyle = `rgba(251, 191, 36, ${lineOpacity})`;
+          ctx.lineWidth = Math.max(1, unit * 0.0022);
+          for (let i = 1; i <= 12; i++) {
+            const l = lamps[i];
+            if (l.alpha <= 0.05) continue;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + l.nx * W, cy + l.ny * H);
+            ctx.stroke();
+          }
+        }
+
+        // 3. 绘制柔和金色光波涟漪
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          ctx.strokeStyle = `rgba(253, 224, 130, ${rp.alpha * 0.45})`;
+          ctx.lineWidth = Math.max(1.2, unit * 0.003);
+          ctx.beginPath();
+          ctx.arc(cx + rp.nx * W, cy + rp.ny * H, rp.r * unit, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // 4. 逐层绘制所有已点燃的心灯（先画远景千灯，再画前景与中心灯）
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = lamps.length - 1; i >= 0; i--) {
+          const l = lamps[i];
+          if (l.alpha <= 0.01) continue;
+
+          const breathe = 0.88 + Math.sin(time * 2.1 + l.phase) * 0.12 + l.boost * 0.35;
+          const dx = Math.sin(time * 0.7 + l.phase) * l.driftR * W;
+          const dy = Math.cos(time * 0.55 + l.phase) * l.driftR * H;
+          const x = cx + l.nx * W + dx;
+          const y = cy + l.ny * H + dy;
+
+          const drawSize = unit * 0.19 * l.size * breathe;
+          const sprite = l.tier <= 2 ? spriteMain : spriteSmall;
+
+          ctx.globalAlpha = Math.min(1, l.alpha * (0.78 + Math.sin(time * 2.5 + l.phase) * 0.22));
+          ctx.drawImage(sprite, x - drawSize / 2, y - drawSize / 2, drawSize, drawSize);
+        }
+
+        // 5. 绘制飞向下一盏灯的金色传灯光丝
+        for (let i = 0; i < sparks.length; i++) {
+          const sp = sparks[i];
+          const u = Math.min(1, sp.t / sp.dur);
+          const inv = 1 - u;
+          const sx = cx + (inv * inv * sp.x0 + 2 * inv * u * sp.cx + u * u * sp.x1) * W;
+          const sy = cy + (inv * inv * sp.y0 + 2 * inv * u * sp.cy + u * u * sp.y1) * H;
+          const sparkSize = unit * 0.032 * (1 - u * 0.4);
+          ctx.globalAlpha = Math.sin(u * Math.PI);
+          ctx.drawImage(spriteSmall, sx - sparkSize / 2, sy - sparkSize / 2, sparkSize, sparkSize);
+        }
+
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'source-over';
+      }
+
+      function tick() {
+        const dt = 0.016;
+        time += dt;
+
+        // 仅在阶段 4 时更新与渲染，节省电量
+        if (state.stage === 'stage4') {
+          let litTotal = 0;
+
+          // 更新 1,000 盏灯的点燃状态
+          for (let i = 0; i < lamps.length; i++) {
+            const l = lamps[i];
+            if (l.targetLit && !l.lit && time >= l.igniteAt) {
+              l.lit = true;
+            }
+            if (l.lit) {
+              l.alpha = Math.min(1, l.alpha + dt * (l.tier === 4 ? 1.8 : 2.4));
+              litTotal++;
+            } else {
+              l.alpha = Math.max(0, l.alpha - dt * 2.5);
+            }
+            if (l.boost > 0) l.boost = Math.max(0, l.boost - dt * 1.4);
+          }
+
+          // 更新传灯光丝
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            sparks[i].t += dt;
+            if (sparks[i].t >= sparks[i].dur) sparks.splice(i, 1);
+          }
+
+          // 更新涟漪
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            rp.r += dt * 0.28;
+            rp.alpha = Math.max(0, 1 - rp.r / rp.maxR);
+            if (rp.r >= rp.maxR) ripples.splice(i, 1);
+          }
+
+          // 周期性给中心自心灯释放温柔呼吸涟漪
+          if (currentStep === 1 && Math.floor(time * 60) % 150 === 0) {
+            ripples.push({ nx: 0, ny: 0, r: 0.02, maxR: 0.24, alpha: 0.6 });
+          }
+
+          // 平滑更新灯数计数器
+          displayedCount += (litTotal - displayedCount) * 0.14;
+          const rounded = Math.max(1, Math.round(displayedCount));
+          const label = rounded >= 985 ? '1,000+ 盏心灯 · 灯灯相传' : `${rounded} 盏心灯`;
+          const sCnt = document.getElementById('s4-lamp-counter');
+          const pCnt = document.getElementById('p4-lamp-counter');
+          if (sCnt) sCnt.textContent = label;
+          if (pCnt) pCnt.textContent = label;
+
+          // 按当前视角绘制
+          if (state.view === 'screen') {
+            drawToCanvas(document.getElementById('s4-thousand-canvas'), dt);
+          } else {
+            drawToCanvas(document.getElementById('p4-thousand-canvas'), dt);
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      function bindCanvasClicks() {
+        ['s4-thousand-canvas', 'p4-thousand-canvas'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('click', (e) => {
+            const rect = el.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            triggerRipple(nx, ny, 0.26);
+          });
+        });
+      }
+
+      buildLampNetwork();
+      return {
+        init() {
+          bindCanvasClicks();
+          resize();
+          requestAnimationFrame(tick);
+        },
+        setStep,
+        replay,
+        resize
+      };
+    })();
+
+    function renderDedicationCopyUI() {
       const step = state.dedicationStep;
       const copy = DEDICATION_COPY[step] || DEDICATION_COPY[1];
-      const svgMarkup = buildDedicationSVG(step);
-
-      const pVis = document.getElementById('p4-dedication-visual');
-      const sVis = document.getElementById('s4-dedication-visual');
-      if (pVis) pVis.innerHTML = svgMarkup;
-      if (sVis) sVis.innerHTML = svgMarkup;
 
       ['p4', 's4'].forEach(prefix => {
         const badge = document.getElementById(`${prefix}-ded-badge`);
@@ -1470,7 +1788,8 @@
         await postAction({ action: 'setDedicationStep', step });
       } catch (e) {
         state.dedicationStep = step;
-        renderDedicationVisuals();
+        thousandEngine.setStep(step, false);
+        renderDedicationCopyUI();
       }
     };
 
@@ -1479,14 +1798,23 @@
         hostSetDedStep(step);
       } else {
         state.dedicationStep = step;
-        renderDedicationVisuals();
+        thousandEngine.setStep(step, false);
+        renderDedicationCopyUI();
       }
+    };
+
+    window.replayThousandLamps = () => {
+      thousandEngine.replay();
+      showToast('✨ 正在重播一灯燃千灯动画');
     };
 
     window.toggleAutoDedication = () => {
       state.autoDedication = !state.autoDedication;
-      renderDedicationVisuals();
+      renderDedicationCopyUI();
       if (state.autoDedication) {
+        if (state.dedicationStep >= 4) {
+          hostSetDedStep(1);
+        }
         if (state.autoDedTimer) clearInterval(state.autoDedTimer);
         state.autoDedTimer = setInterval(() => {
           if (!state.autoDedication || state.stage !== 'stage4') {
@@ -1498,7 +1826,7 @@
           } else {
             stopAutoDedication();
           }
-        }, 8000);
+        }, 6500);
       } else {
         stopAutoDedication();
       }
@@ -1510,7 +1838,7 @@
         clearInterval(state.autoDedTimer);
         state.autoDedTimer = null;
       }
-      renderDedicationVisuals();
+      renderDedicationCopyUI();
     }
 
     // =========================================================================
@@ -1561,7 +1889,11 @@
       }
       requestAnimationFrame(frame);
     }
-    window.addEventListener('resize', resizeEmbersCanvas);
+
+    window.addEventListener('resize', () => {
+      resizeEmbersCanvas();
+      thousandEngine.resize();
+    });
 
     // =========================================================================
     // 10. 高清 PNG 个人新年心灯祝福卡导出 (900 x 1280)
@@ -1734,7 +2066,7 @@
     window.closeQrModal = () => document.getElementById('qr-modal').classList.add('hidden');
     window.copyJoinUrl = () => copyToClipboard(getJoinUrl(), '已复制参与链接');
 
-    // 完整生产级 Google Apps Script 后端代码（与前端接口 100% 匹配）
+    // 完整 Google Apps Script 后端代码（与前端接口 100% 匹配，无需修改现有表格）
     const GAS_BACKEND_CODE = `// 一盏心灯 · 共愿新岁 — Google Apps Script 后端 (Code.gs)
 // 首次运行自动创建 Config 和 Lanterns 两个工作表，支持多人并发写入与严格错位配对
 
@@ -1919,6 +2251,7 @@ function doPost(e) {
       loadMyIdentity();
       initBgmPlayer();
       startEmbersLoop();
+      thousandEngine.init();
 
       document.getElementById('nav-mode-pill').textContent = API_URL
         ? '☁️ 已连接 Google 表格 · 实时同步中'
