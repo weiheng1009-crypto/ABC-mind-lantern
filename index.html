@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>一盏心灯 · 共愿新岁</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QRCode.js CDN（现场扫码加入） -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- Google Fonts: Noto Serif SC & Noto Sans SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FDF9F2',
+            cream: '#F6EFE2',
+            amberCandle: '#C88A3B',
+            amberGlow: '#EAB86B',
+            terracotta: '#B56A45',
+            ink: '#3D3128',
+            inkSoft: '#7A685A',
+            nightBg: '#221B15',
+            nightCard: '#2E241C',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif SC"', '"Songti SC"', 'serif'],
+            sans: ['"Noto Sans SC"', '"PingFang SC"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans SC', sans-serif;
+      background-color: #FDF9F2;
+      color: #3D3128;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* 细腻宣纸纹理 */
+    .rice-paper {
+      background-color: #FDF9F2;
+      background-image:
+        radial-gradient(rgba(200, 138, 59, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(61, 49, 40, 0.025) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* 投影大屏暖夜渐变 */
+    .screen-warm-night {
+      background: radial-gradient(circle at 50% 18%, #33271E 0%, #241C16 55%, #1A1410 100%);
+    }
+
+    /* 缓慢深呼吸光圈 */
+    @keyframes breatheSlow {
+      0%, 100% { transform: scale(0.92); opacity: 0.55; }
+      50% { transform: scale(1.16); opacity: 0.95; }
+    }
+    .animate-breathe-circle {
+      animation: breatheSlow 6s ease-in-out infinite;
+    }
+
+    /* 心灯烛光微曳 */
+    @keyframes candleGlow {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 8px rgba(234, 184, 107, 0.45));
+      }
+      50% {
+        transform: scale(1.04);
+        filter: drop-shadow(0 0 18px rgba(234, 184, 107, 0.8));
+      }
+    }
+    .animate-candle {
+      animation: candleGlow 4.5s ease-in-out infinite;
+    }
+
+    /* 轻柔漂浮 */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: gentleFloat 5.5s ease-in-out infinite;
+    }
+
+    /* 柔和淡入 */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.45s ease-out forwards;
+    }
+
+    /* 柔和滚动条 */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(200, 138, 59, 0.28); border-radius: 9999px; }
+  </style>
+</head>
+<body class="rice-paper min-h-screen flex flex-col selection:bg-amberGlow/30">
+
+  <!-- ==================== 顶部极简导航栏 ==================== -->
+  <header id="top-nav" class="sticky top-0 z-40 backdrop-blur-md bg-paper/90 border-b border-amberCandle/15 transition-colors duration-500">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <!-- 左侧标题 -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-full bg-amberCandle/12 flex items-center justify-center text-amberCandle shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M12 3C10.4 6 8.5 8 8.5 11.4C8.5 13.4 10 15 12 15C14 15 15.5 13.4 15.5 11.4C15.5 8 13.6 6 12 3Z" fill="currentColor" fill-opacity="0.28"/>
+            <path d="M12 15C8.5 15 5 16.5 3.5 18.5C6 19.6 9 20 12 20C15 20 18 19.6 20.5 18.5C19 16.5 15.5 15 12 15Z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 id="nav-title" class="font-serif font-semibold text-sm sm:text-base text-ink truncate leading-tight">一盏心灯 · 共愿新岁</h1>
+          <p id="nav-status" class="text-[10px] sm:text-[11px] text-inkSoft truncate">🌿 本地体验模式</p>
+        </div>
+      </div>
+
+      <!-- 右侧：轻音乐控制 & 视角切换 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- 温馨轻音乐开关与音量滑块 -->
+        <div id="music-bar" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-amberCandle/20 bg-white/70 text-inkSoft text-xs">
+          <button onclick="toggleMusic()" class="flex items-center gap-1 hover:text-amberCandle transition" title="开启或暂停温馨轻音乐">
+            <span id="music-icon">🎵</span>
+            <span id="music-label" class="hidden sm:inline">轻音乐</span>
+          </button>
+          <input id="music-vol" type="range" min="0" max="100" value="15" oninput="setMusicVolume(this.value)"
+            class="w-12 sm:w-16 h-1 accent-amberCandle cursor-pointer opacity-80 hover:opacity-100" title="调节轻音乐音量" />
+        </div>
+
+        <!-- 视角切换器（?mode=join 时隐藏） -->
+        <div id="view-switcher" class="flex items-center p-1 rounded-full bg-cream border border-amberCandle/20 text-xs">
+          <button id="tab-participant" onclick="switchView('participant')"
+            class="px-2.5 sm:px-3 py-1 rounded-full font-medium transition-all bg-amberCandle text-white shadow-sm">
+            参与伙伴端
+          </button>
+          <button id="tab-screen" onclick="switchView('screen')"
+            class="px-2.5 sm:px-3 py-1 rounded-full font-medium transition-all text-inkSoft hover:text-ink">
+            大屏与控场
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[70] pointer-events-none flex flex-col items-center gap-2 w-full max-w-sm px-4"></div>
+
+  <!-- ==================== 视图一：参与伙伴端 ==================== -->
+  <main id="view-participant" class="flex-1 w-full max-w-lg mx-auto px-4 py-5 pb-14">
+
+    <!-- 极简 4 步进度条 -->
+    <div class="mb-5 bg-white/85 backdrop-blur-sm rounded-2xl p-3.5 border border-amberCandle/15 shadow-sm">
+      <div class="flex items-center justify-between text-[11px] sm:text-xs">
+        <div id="p-step-1" class="flex items-center gap-1 font-medium text-amberCandle">
+          <span class="w-5 h-5 rounded-full bg-amberCandle text-white flex items-center justify-center text-[10px]">1</span>
+          <span>写给自己</span>
+        </div>
+        <div class="flex-1 h-[1px] bg-amberCandle/20 mx-1"></div>
+        <div id="p-step-2" class="flex items-center gap-1 text-inkSoft/55">
+          <span class="w-5 h-5 rounded-full bg-cream text-inkSoft flex items-center justify-center text-[10px]">2</span>
+          <span>祝福他人</span>
+        </div>
+        <div class="flex-1 h-[1px] bg-amberCandle/20 mx-1"></div>
+        <div id="p-step-3" class="flex items-center gap-1 text-inkSoft/55">
+          <span class="w-5 h-5 rounded-full bg-cream text-inkSoft flex items-center justify-center text-[10px]">3</span>
+          <span>大组分享</span>
+        </div>
+        <div class="flex-1 h-[1px] bg-amberCandle/20 mx-1"></div>
+        <div id="p-step-4" class="flex items-center gap-1 text-inkSoft/55">
+          <span class="w-5 h-5 rounded-full bg-cream text-inkSoft flex items-center justify-center text-[10px]">4</span>
+          <span>圆满回向</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-inkSoft border-t border-amberCandle/10 mt-2.5 pt-2">
+        <span id="p-identity-text">尚未点亮心灯</span>
+        <button onclick="openIdentityModal()" class="text-amberCandle hover:underline underline-offset-2">找回我的心灯 / 换身份</button>
+      </div>
+    </div>
+
+    <!-- ===== 阶段 1：静心 · 写给自己的祝福 ===== -->
+    <section id="p-panel-1" class="hidden animate-fade-up">
+      <!-- 表单 -->
+      <div id="p1-form" class="bg-white/90 rounded-3xl p-6 sm:p-7 border border-amberCandle/20 shadow-[0_8px_28px_rgba(200,138,59,0.08)]">
+        <!-- 缓慢深呼吸引导 -->
+        <div class="flex items-center gap-3.5 bg-cream/85 rounded-2xl p-3.5 border border-amberCandle/15 mb-5">
+          <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+            <div class="w-9 h-9 rounded-full bg-amberGlow/35 animate-breathe-circle"></div>
+            <div class="absolute w-3.5 h-3.5 rounded-full bg-amberCandle/80"></div>
+          </div>
+          <div>
+            <p class="font-serif text-sm font-semibold text-ink">先做三次深呼吸，安顿此刻的心</p>
+            <p class="text-[11px] text-inkSoft mt-0.5">关照自己、发愿：先安顿好自己，才有力量祝福别人。</p>
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="in-nickname" class="block text-xs font-medium text-inkSoft mb-1.5">昵称 / 法名</label>
+          <input id="in-nickname" type="text" maxlength="16" placeholder="例如：清风、爱喝茶的猫、阿明"
+            class="w-full px-4 py-3 rounded-xl bg-paper border border-amberCandle/25 focus:border-amberCandle focus:bg-white focus:outline-none text-ink placeholder:text-inkSoft/45 text-sm transition" />
+        </div>
+
+        <div class="mb-3.5">
+          <label for="in-wish" class="block text-xs font-medium text-inkSoft mb-1.5">给新一年自己的一个具体祝福</label>
+          <textarea id="in-wish" rows="3" maxlength="140" placeholder="写下具体一点的内在期许，不写空泛的“一切顺利”……"
+            class="w-full px-4 py-3 rounded-xl bg-paper border border-amberCandle/25 focus:border-amberCandle focus:bg-white focus:outline-none text-ink placeholder:text-inkSoft/45 font-serif text-sm leading-relaxed transition resize-none"></textarea>
+        </div>
+
+        <!-- 3 个温柔灵感标签 -->
+        <div class="mb-6">
+          <p class="text-[11px] text-inkSoft mb-2">✨ 轻触获取灵感（可在此基础上修改）：</p>
+          <div class="flex flex-col gap-2">
+            <button type="button" onclick="fillWish('愿新的一年，遇事少一点急躁，多留三秒钟深呼吸。')"
+              class="text-left text-xs px-3.5 py-2 rounded-xl bg-cream/75 hover:bg-amberGlow/20 text-inkSoft hover:text-ink border border-amberCandle/15 transition">
+              🌿 愿新的一年，遇事少一点急躁，多留三秒钟深呼吸。
+            </button>
+            <button type="button" onclick="fillWish('愿自己今年少熬夜，好好照顾身体。')"
+              class="text-left text-xs px-3.5 py-2 rounded-xl bg-cream/75 hover:bg-amberGlow/20 text-inkSoft hover:text-ink border border-amberCandle/15 transition">
+              🍵 愿自己今年少熬夜，好好照顾身体。
+            </button>
+            <button type="button" onclick="fillWish('愿自己对家人多一点耐心，好好说话。')"
+              class="text-left text-xs px-3.5 py-2 rounded-xl bg-cream/75 hover:bg-amberGlow/20 text-inkSoft hover:text-ink border border-amberCandle/15 transition">
+              🌸 愿自己对家人多一点耐心，好好说话。
+            </button>
+          </div>
+        </div>
+
+        <button id="btn-light-lantern" onclick="submitMyWish()"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amberCandle to-amberGlow text-white font-medium tracking-wider shadow-[0_6px_18px_rgba(200,138,59,0.3)] hover:brightness-105 active:scale-[0.99] transition">
+          点亮我的心灯
+        </button>
+      </div>
+
+      <!-- 已点灯等待卡片 -->
+      <div id="p1-lit" class="hidden bg-white/90 rounded-3xl p-7 border border-amberCandle/20 shadow-[0_8px_28px_rgba(200,138,59,0.08)] text-center">
+        <div class="w-24 h-24 mx-auto mb-3 animate-candle" id="p1-lantern-svg"></div>
+        <span class="inline-block px-3 py-1 rounded-full bg-cream text-amberCandle text-xs font-medium mb-2">心灯已点亮</span>
+        <h3 id="p1-lit-name" class="font-serif text-lg font-semibold text-ink mb-3"></h3>
+        <div class="bg-paper rounded-2xl p-4 border border-amberCandle/15 mb-5">
+          <p id="p1-lit-wish" class="font-serif text-ink text-sm sm:text-base leading-relaxed"></p>
+        </div>
+        <p class="text-xs text-inkSoft leading-relaxed mb-5">
+          你的心灯已点亮，稍后一起看看大家的祝福并开启结缘。<br/>
+          （当前已有 <strong id="p1-lit-count" class="text-amberCandle font-serif text-sm">0</strong> 盏心灯亮起）
+        </p>
+        <button onclick="editMyWish()" class="px-4 py-2 rounded-xl bg-cream text-inkSoft hover:text-ink text-xs border border-amberCandle/15 transition">
+          ✏️ 修改我的祝福
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== 阶段 2：结缘 · 随机写给别人的祝福（看到大家的祝福后） ===== -->
+    <section id="p-panel-2" class="hidden animate-fade-up space-y-5">
+      <!-- Part A：看看大家今年的心愿（匿名画廊） -->
+      <div class="bg-white/90 rounded-3xl p-5 border border-amberCandle/20 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="font-serif text-base font-semibold text-ink">🕯️ 看看大家今年的心愿</h3>
+            <p class="text-[11px] text-inkSoft mt-0.5">匿名展示，先静静感受伙伴们的新年愿心</p>
+          </div>
+          <button onclick="toggleWishGallery()" id="btn-toggle-gallery"
+            class="text-xs px-2.5 py-1 rounded-full bg-cream text-inkSoft hover:text-ink border border-amberCandle/15 transition">
+            收起
+          </button>
+        </div>
+        <div id="p2-wish-gallery" class="max-h-56 overflow-y-auto space-y-2.5 pr-1">
+          <!-- 动态渲染匿名心愿列表 -->
+        </div>
+      </div>
+
+      <!-- Part B：写给随机抽到的有缘人 -->
+      <div id="p2-no-pair" class="hidden bg-white/90 rounded-3xl p-7 border border-amberCandle/20 text-center shadow-sm">
+        <p class="text-3xl mb-2">🪷</p>
+        <h3 class="font-serif text-lg font-semibold text-ink mb-2">等待结缘配对</h3>
+        <p class="text-xs text-inkSoft leading-relaxed mb-4">如果你刚加入，请先点亮自己的心灯，或请主持人重新开启阶段二配对。</p>
+        <button onclick="openLateWishForm()" class="px-5 py-2.5 rounded-xl bg-amberCandle text-white text-xs font-medium">先补写我的祝福</button>
+      </div>
+
+      <div id="p2-bless-form" class="hidden bg-white/95 rounded-3xl p-6 border-2 border-amberCandle/30 shadow-[0_8px_28px_rgba(200,138,59,0.1)]">
+        <span class="inline-block px-3 py-1 rounded-full bg-terracotta/12 text-terracotta text-xs font-medium mb-3">你随机结缘到的一份心愿</span>
+
+        <div class="bg-paper rounded-2xl p-4 sm:p-5 border border-amberCandle/20 mb-5">
+          <div class="flex items-center gap-2.5 mb-2">
+            <div class="w-8 h-8 shrink-0 animate-candle" id="p2-target-svg"></div>
+            <span class="text-xs text-inkSoft">一位有缘伙伴的新年心愿：</span>
+          </div>
+          <p id="p2-target-wish" class="font-serif text-ink text-base leading-relaxed"></p>
+        </div>
+
+        <div class="mb-3">
+          <label for="in-blessing" class="block text-xs font-medium text-inkSoft mb-1.5">写给这位有缘人的真诚祝福</label>
+          <textarea id="in-blessing" rows="3" maxlength="160" placeholder="顺着 TA 的愿望，送上一句温暖的随喜与鼓励……"
+            class="w-full px-4 py-3 rounded-xl bg-paper border border-amberCandle/25 focus:border-amberCandle focus:bg-white focus:outline-none text-ink placeholder:text-inkSoft/45 font-serif text-sm leading-relaxed transition resize-none"></textarea>
+        </div>
+
+        <!-- 3 个禅意短语标签 -->
+        <div class="mb-5">
+          <p class="text-[11px] text-inkSoft mb-2">🪷 轻触加入暖心短语：</p>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="appendBlessing('日日是好日。')" class="text-xs px-3 py-1.5 rounded-full bg-cream hover:bg-amberGlow/25 text-inkSoft hover:text-ink border border-amberCandle/15 transition">日日是好日</button>
+            <button type="button" onclick="appendBlessing('愿你心安自在，慢慢来也很棒。')" class="text-xs px-3 py-1.5 rounded-full bg-cream hover:bg-amberGlow/25 text-inkSoft hover:text-ink border border-amberCandle/15 transition">愿你心安自在，慢慢来也很棒</button>
+            <button type="button" onclick="appendBlessing('随喜你的好愿，新岁平安喜乐。')" class="text-xs px-3 py-1.5 rounded-full bg-cream hover:bg-amberGlow/25 text-inkSoft hover:text-ink border border-amberCandle/15 transition">随喜你的好愿，新岁平安喜乐</button>
+          </div>
+        </div>
+
+        <button id="btn-send-blessing" onclick="submitMyBlessing()"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amberCandle to-terracotta text-white font-medium tracking-wider shadow-[0_6px_18px_rgba(181,106,69,0.28)] hover:brightness-105 active:scale-[0.99] transition">
+          送出这份祝福
+        </button>
+      </div>
+
+      <!-- 已送出确认 -->
+      <div id="p2-bless-done" class="hidden bg-white/90 rounded-3xl p-7 border border-amberCandle/20 text-center shadow-sm">
+        <div class="text-3xl mb-2 animate-candle">🪷</div>
+        <h3 class="font-serif text-lg font-semibold text-ink mb-2">这份温暖已轻轻送出</h3>
+        <p class="text-xs text-inkSoft leading-relaxed mb-4">请静候片刻，稍后一起进入「大组分享」，看看有缘人送给你的祝福。</p>
+        <div class="bg-paper rounded-2xl p-4 border border-amberCandle/15 text-left">
+          <p class="text-[11px] text-inkSoft mb-1">我送出的祝福：</p>
+          <p id="p2-sent-text" class="font-serif text-sm text-ink leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 阶段 3：领受 · 直接大组分享 ===== -->
+    <section id="p-panel-3" class="hidden animate-fade-up">
+      <!-- 专属新年祝福卡 -->
+      <div class="relative bg-[#FCF8EE] rounded-3xl p-6 sm:p-8 border-2 border-amberCandle/30 shadow-[0_12px_34px_rgba(61,49,40,0.09)] overflow-hidden mb-4">
+        <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-amberCandle/35 rounded-tl-md"></div>
+        <div class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-amberCandle/35 rounded-tr-md"></div>
+        <div class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-amberCandle/35 rounded-bl-md"></div>
+        <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-amberCandle/35 rounded-br-md"></div>
+
+        <div class="text-center mb-5">
+          <p class="font-serif text-xs tracking-[0.25em] text-amberCandle mb-2">一盏心灯 · 共愿新岁</p>
+          <div class="w-16 h-16 mx-auto mb-1.5 animate-candle" id="p3-lantern-svg"></div>
+          <h3 id="p3-owner-name" class="font-serif text-lg font-semibold text-ink"></h3>
+        </div>
+
+        <div class="bg-paper rounded-2xl p-4 border border-amberCandle/15 mb-4">
+          <p class="text-[11px] tracking-wider text-inkSoft mb-1.5">✦ 我写给自己的祝福</p>
+          <p id="p3-my-wish" class="font-serif text-ink text-sm sm:text-base leading-relaxed"></p>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 my-4 text-terracotta/80 text-xs">
+          <span class="h-[1px] flex-1 bg-amberCandle/20"></span>
+          <span>🪷 有缘人送我的祝福</span>
+          <span class="h-[1px] flex-1 bg-amberCandle/20"></span>
+        </div>
+
+        <div class="bg-white/95 rounded-2xl p-4 sm:p-5 border border-terracotta/25 shadow-sm">
+          <p id="p3-received-blessing" class="font-serif text-ink text-sm sm:text-base leading-relaxed"></p>
+        </div>
+
+        <p class="text-center font-serif text-[11px] text-inkSoft/65 mt-5 tracking-widest">愿新岁平安自在 · 心灯常明</p>
+      </div>
+
+      <!-- 保存祝福卡按钮 -->
+      <button onclick="downloadBlessingCardPNG()"
+        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amberCandle to-amberGlow text-white font-medium tracking-wider shadow-[0_6px_18px_rgba(200,138,59,0.3)] hover:brightness-105 active:scale-[0.99] transition mb-4">
+        💾 保存祝福卡图片
+      </button>
+
+      <!-- 直接大组分享提示卡 -->
+      <div class="bg-cream/90 rounded-2xl p-4 sm:p-5 border border-amberCandle/20">
+        <p class="font-serif text-sm font-semibold text-ink mb-1.5">🌿 大组分享时间</p>
+        <p class="text-xs sm:text-sm text-inkSoft leading-relaxed">
+          大家围坐一起，轮到你时可以简单分享「我原本许了什么愿」，以及「看到这句祝福时的感受」。
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 阶段 4：聚灯 · 圆满回向（从自己散播到全世界） ===== -->
+    <section id="p-panel-4" class="hidden animate-fade-up">
+      <div class="screen-warm-night text-paper rounded-3xl p-5 sm:p-6 border border-amberGlow/30 shadow-xl text-center overflow-hidden">
+        <p class="font-serif text-xs tracking-[0.25em] text-amberGlow/90 mb-2">圆满回向 · 从自己散播到全世界</p>
+
+        <!-- 手机端同步展示的 4 层扩散画布 -->
+        <div class="w-full h-64 sm:h-72 flex items-center justify-center my-1">
+          <canvas id="p4-dedication-canvas" class="w-full h-full"></canvas>
+        </div>
+
+        <p id="p4-ded-badge" class="inline-block px-3 py-1 rounded-full bg-amberCandle/25 border border-amberGlow/35 text-amberGlow text-xs tracking-wider mb-2"></p>
+        <p id="p4-ded-text" class="font-serif text-sm sm:text-base text-paper/95 leading-relaxed min-h-[2.75rem] mb-4"></p>
+
+        <!-- 4 层手动切换（体验模式或个人细品可点） -->
+        <div class="flex flex-wrap items-center justify-center gap-1.5 mb-5">
+          <button onclick="selectDedicationLayer(1)" id="p4-btn-1" class="px-2.5 py-1 rounded-full text-[11px] bg-amberCandle text-white transition">1 自己</button>
+          <button onclick="selectDedicationLayer(2)" id="p4-btn-2" class="px-2.5 py-1 rounded-full text-[11px] bg-white/10 text-paper/80 transition">2 身边伙伴</button>
+          <button onclick="selectDedicationLayer(3)" id="p4-btn-3" class="px-2.5 py-1 rounded-full text-[11px] bg-white/10 text-paper/80 transition">3 家人亲友</button>
+          <button onclick="selectDedicationLayer(4)" id="p4-btn-4" class="px-2.5 py-1 rounded-full text-[11px] bg-white/10 text-paper/80 transition">4 全世界</button>
+        </div>
+
+        <!-- 温暖回向文 -->
+        <div class="bg-white/5 rounded-2xl p-4 border border-amberGlow/20 font-serif text-xs sm:text-sm text-paper/90 leading-loose">
+          愿以此功德，庄严佛净土；上报四重恩，下济三途苦；<br/>
+          愿这份温暖，陪伴你我新的一年。
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 视图二：大屏与控场 ==================== -->
+  <main id="view-screen" class="hidden flex-1 screen-warm-night text-paper relative overflow-hidden flex flex-col">
+
+    <!-- 大屏顶部状态栏 -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-6 pt-6 pb-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="text-center sm:text-left">
+        <h2 id="screen-stage-title" class="font-serif text-2xl sm:text-3xl font-semibold tracking-wider text-amberGlow">
+          阶段一 · 静心：写给自己的祝福
+        </h2>
+        <p id="screen-stage-desc" class="text-xs sm:text-sm text-paper/70 mt-1">
+          先做三次深呼吸，写下新一年送给自己的一个具体祝福
+        </p>
+      </div>
+
+      <!-- 实时计数胶囊 -->
+      <div class="flex items-center gap-4 px-5 py-2 rounded-full bg-white/5 border border-amberGlow/25 text-xs sm:text-sm">
+        <span class="text-paper/85">已点亮 <strong id="stat-lit" class="text-amberGlow font-serif text-lg mx-0.5">0</strong> 盏心灯</span>
+        <span class="text-white/20">|</span>
+        <span class="text-paper/85">已送出 <strong id="stat-blessed" class="text-amberGlow font-serif text-lg mx-0.5">0 / 0</strong> 份祝福</span>
+      </div>
+    </div>
+
+    <!-- 大屏主内容区（按 4 阶段切换） -->
+    <div class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-6 py-3 pb-32 overflow-y-auto flex flex-col">
+
+      <!-- 大屏：阶段 1 & 2 心灯墙 -->
+      <div id="screen-wall-wrap" class="flex-1">
+        <div id="screen-empty" class="hidden flex flex-col items-center justify-center py-20 text-center">
+          <div class="w-20 h-20 rounded-full bg-amberGlow/10 flex items-center justify-center text-4xl mb-4 animate-candle">🪷</div>
+          <p class="font-serif text-lg text-paper/85 mb-2">夜色温柔，静待第一盏心灯亮起</p>
+          <p class="text-xs text-paper/55">点击下方「📱 现场扫码加入」投影二维码，或点「🌱 填入 5 盏体验心灯」提前预览</p>
+        </div>
+        <div id="screen-lantern-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+      </div>
+
+      <!-- 大屏：阶段 3 直接大组分享 -->
+      <div id="screen-share-wrap" class="hidden flex-1 flex flex-col items-center justify-center py-6 text-center relative">
+        <!-- 可选柔光背景心灯墙 -->
+        <div id="screen-share-bg-wall" class="hidden absolute inset-0 opacity-20 pointer-events-none overflow-hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 p-2"></div>
+
+        <div class="relative z-10 max-w-2xl bg-nightCard/85 backdrop-blur-md rounded-3xl p-8 sm:p-10 border border-amberGlow/30 shadow-2xl">
+          <div class="w-16 h-16 mx-auto mb-4 animate-candle" id="screen-share-svg"></div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amberCandle/20 text-amberGlow text-xs tracking-widest mb-4">阶段三 · 领受善缘</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-paper mb-4 leading-snug">
+            直接大组分享 · 看见善缘
+          </h3>
+          <p class="font-serif text-base sm:text-xl text-amberGlow/95 leading-relaxed mb-6">
+            “我原本许了什么愿？<br/>收到这句祝福时，心里有什么触动？”
+          </p>
+          <p class="text-xs sm:text-sm text-paper/65 mb-6">
+            大家围坐一起，轮流轻松分享，让真诚的善意在彼此间自然流动。
+          </p>
+          <button onclick="toggleShareBgWall()" id="btn-share-bg"
+            class="px-4 py-2 rounded-full text-xs bg-white/10 hover:bg-white/15 text-paper/85 border border-white/15 transition">
+            🕯️ 显示背景心灯墙
+          </button>
+        </div>
+      </div>
+
+      <!-- 大屏：阶段 4 圆满回向（从自己散播到全世界） -->
+      <div id="screen-dedication-wrap" class="hidden flex-1 flex flex-col items-center justify-between text-center py-2">
+        <div class="w-full flex-1 min-h-[260px] max-h-[50vh] flex items-center justify-center">
+          <canvas id="screen-dedication-canvas" class="w-full h-full"></canvas>
+        </div>
+
+        <div class="max-w-3xl w-full mt-2">
+          <p id="s4-ded-badge" class="inline-block px-3.5 py-1 rounded-full bg-amberCandle/25 border border-amberGlow/35 text-amberGlow text-xs tracking-widest mb-2"></p>
+          <p id="s4-ded-text" class="font-serif text-lg sm:text-2xl text-paper/95 leading-relaxed min-h-[2.8rem] mb-4"></p>
+
+          <!-- 4 层步进控制器 + 自动播放扩散 -->
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+            <button onclick="hostSetDedicationLayer(1)" id="s4-btn-1" class="px-3.5 py-1.5 rounded-full text-xs bg-amberCandle text-white transition">1. 自己</button>
+            <button onclick="hostSetDedicationLayer(2)" id="s4-btn-2" class="px-3.5 py-1.5 rounded-full text-xs bg-white/10 text-paper/80 hover:bg-white/20 transition">2. 身边伙伴</button>
+            <button onclick="hostSetDedicationLayer(3)" id="s4-btn-3" class="px-3.5 py-1.5 rounded-full text-xs bg-white/10 text-paper/80 hover:bg-white/20 transition">3. 家人与亲友</button>
+            <button onclick="hostSetDedicationLayer(4)" id="s4-btn-4" class="px-3.5 py-1.5 rounded-full text-xs bg-white/10 text-paper/80 hover:bg-white/20 transition">4. 全世界与一切众生</button>
+            <button onclick="toggleDedicationAuto()" id="btn-ded-auto" class="px-4 py-1.5 rounded-full text-xs border border-amberGlow/45 bg-amberGlow/15 text-amberGlow hover:bg-amberGlow/25 transition">
+              ⏸ 自动播放扩散
+            </button>
+          </div>
+
+          <p class="font-serif text-xs sm:text-sm text-paper/75 tracking-wide">
+            愿以此功德，庄严佛净土；上报四重恩，下济三途苦；愿这份温暖，陪伴你我新的一年。
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 底部紧凑主持控场栏 -->
+    <div class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-30 w-[96%] max-w-5xl">
+      <div class="bg-[#1C1612]/92 backdrop-blur-lg border border-amberGlow/25 rounded-2xl shadow-[0_10px_36px_rgba(0,0,0,0.5)] px-4 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+          <!-- 4 阶段同步按钮 -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="host-s1" onclick="hostSetStage(1)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-amberCandle text-white transition">1. 写给自己</button>
+            <button id="host-s2" onclick="hostSetStage(2)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/8 text-paper/85 hover:bg-white/15 transition">2. 随机结缘互祝</button>
+            <button id="host-s3" onclick="hostSetStage(3)" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-white/8 text-paper/85 hover:bg-white/15 transition">3. 直接大组分享</button>
+            <button id="host-s4" onclick="hostSetStage(4)" class="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-gradient-to-r from-amberCandle to-terracotta text-white shadow-sm hover:brightness-110 transition">4. 🌏 圆满回向</button>
+          </div>
+
+          <button onclick="openQrModal()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-amberGlow/15 text-amberGlow border border-amberGlow/35 hover:bg-amberGlow/25 transition">
+            📱 现场扫码加入
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="hostSeedDemo()" class="px-3 py-1.5 rounded-xl bg-white/8 hover:bg-white/15 text-amberGlow border border-amberGlow/20 transition">
+              🌱 填入 5 盏体验心灯
+            </button>
+            <button onclick="openGasModal()" class="px-3 py-1.5 rounded-xl bg-white/8 hover:bg-white/15 text-paper/85 border border-white/15 transition">
+              📋 Google 表格后端脚本
+            </button>
+          </div>
+
+          <button onclick="openResetModal()" class="px-3 py-1.5 rounded-xl bg-red-950/60 hover:bg-red-900/70 text-red-200 border border-red-400/20 transition">
+            清空重置
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== 弹窗：现场扫码加入 ==================== -->
+  <div id="qr-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeQrModal()">
+    <div class="bg-paper text-ink rounded-3xl max-w-sm w-full p-7 border-2 border-amberCandle/30 shadow-2xl text-center relative animate-fade-up" onclick="event.stopPropagation()">
+      <button onclick="closeQrModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream text-inkSoft hover:text-ink flex items-center justify-center text-sm">✕</button>
+      <p class="text-xs tracking-widest text-amberCandle mb-1">一盏心灯 · 共愿新岁</p>
+      <h3 class="font-serif text-xl font-semibold text-ink mb-4">手机扫码加入活动</h3>
+      <div class="bg-white p-4 rounded-2xl inline-flex items-center justify-center border border-amberCandle/20 shadow-sm mb-4 min-w-[224px] min-h-[224px]">
+        <div id="qr-box"></div>
+      </div>
+      <p id="qr-link-text" class="text-[11px] text-inkSoft break-all bg-cream px-3 py-2 rounded-xl mb-4"></p>
+      <button onclick="copyJoinLink()" class="w-full py-2.5 rounded-xl bg-amberCandle text-white text-sm font-medium hover:brightness-105 transition">
+        复制参与链接
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗：找回我的心灯 / 换身份 ==================== -->
+  <div id="identity-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeIdentityModal()">
+    <div class="bg-paper text-ink rounded-3xl max-w-sm w-full p-6 border border-amberCandle/30 shadow-2xl relative animate-fade-up" onclick="event.stopPropagation()">
+      <button onclick="closeIdentityModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream text-inkSoft hover:text-ink flex items-center justify-center text-sm">✕</button>
+      <h3 class="font-serif text-lg font-semibold mb-1">找回我的心灯 / 换身份</h3>
+      <p class="text-xs text-inkSoft mb-4">若更换了手机或不小心刷新清空缓存，可点击下方找回自己的心灯：</p>
+      <div id="identity-list" class="max-h-52 overflow-y-auto space-y-2 mb-4"></div>
+      <button onclick="clearLocalIdentity()" class="w-full py-2.5 rounded-xl bg-cream text-ink text-xs font-medium hover:bg-amberGlow/20 border border-amberCandle/20 transition">
+        以新身份重新参与
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗：Google 表格后端脚本 ==================== -->
+  <div id="gas-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeGasModal()">
+    <div class="bg-paper text-ink rounded-3xl max-w-2xl w-full p-6 border border-amberCandle/30 shadow-2xl relative animate-fade-up max-h-[88vh] flex flex-col" onclick="event.stopPropagation()">
+      <button onclick="closeGasModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream text-inkSoft hover:text-ink flex items-center justify-center text-sm">✕</button>
+      <h3 class="font-serif text-lg font-semibold mb-1.5">📋 Google 表格后端脚本（免费多人实时同步）</h3>
+      <ol class="text-xs text-inkSoft space-y-1 mb-3 list-decimal list-inside bg-cream/80 p-3 rounded-xl border border-amberCandle/15">
+        <li>新建一个 Google 表格，点击顶部菜单 <strong>扩展程序 → Apps Script</strong>，清空原内容后粘贴下方代码并保存。</li>
+        <li>点击右上角 <strong>部署 → 新建部署</strong>，类型选 <strong>网页应用</strong>，<strong>谁可以访问</strong> 选 <strong>所有人</strong>，授权后复制 <code class="bg-white px-1 rounded">/exec</code> 链接。</li>
+        <li>将链接填入本文件顶部 <code class="bg-white px-1 rounded">const GAS_API_URL = "你的链接";</code>，再上传到 GitHub Pages 即可。</li>
+      </ol>
+      <textarea id="gas-script-box" readonly class="flex-1 min-h-[230px] w-full p-3.5 rounded-xl bg-nightBg text-amberGlow font-mono text-[11px] leading-relaxed border border-amberCandle/25 focus:outline-none mb-4"></textarea>
+      <button onclick="copyGasScript()" class="w-full py-2.5 rounded-xl bg-amberCandle text-white text-sm font-medium hover:brightness-105 transition">
+        一键复制脚本代码
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗：清空重置确认 ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeResetModal()">
+    <div class="bg-paper text-ink rounded-3xl max-w-sm w-full p-6 border border-amberCandle/30 shadow-2xl text-center animate-fade-up" onclick="event.stopPropagation()">
+      <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-xl">⚠️</div>
+      <h3 class="font-serif text-lg font-semibold mb-2">确认清空所有心灯与祝福？</h3>
+      <p class="text-xs text-inkSoft leading-relaxed mb-6">此操作将清空当前所有记录，并将活动重置回「阶段一 · 写给自己」，适合彩排结束后正式开始前使用。</p>
+      <div class="flex gap-3">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-cream text-ink text-sm font-medium">取消</button>
+        <button onclick="confirmResetAll()" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-sm font-medium hover:bg-red-700 transition">确认清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 隐藏画布：高清导出新年祝福卡 PNG -->
+  <canvas id="export-png-canvas" width="1080" height="1520" class="hidden"></canvas>
+
+  <!-- ==================== 应用核心逻辑 ==================== -->
+  <script>
+    // =========================================================================
+    // 1. Google Apps Script 后端地址（留空即自动运行本地体验模式，无需任何配置）
+    //    部署好 Google 表格脚本后，把得到的以 /exec 结尾的链接粘贴到下方引号内即可：
+    // =========================================================================
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwiAbUyXO-JjLCTeD51-WIu-ksD3jtK9D5XADDcBvQPOeXVfy6qPleu3x_YqvB-lLw6Xg/exec";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const API_URL = (urlParams.get('api') || GAS_API_URL || "").trim();
+    const IS_JOIN_MODE = urlParams.get('mode') === 'join';
+
+    const LOCAL_DB_KEY = 'mind_lantern_v2_db';
+    const LOCAL_ME_KEY = 'mind_lantern_v2_me';
+
+    // 全局应用状态
+    const state = {
+      view: 'participant',        // 'participant' | 'screen'
+      stage: 1,                   // 1 | 2 | 3 | 4
+      dedicationLayer: 1,         // 1 | 2 | 3 | 4
+      lanterns: [],
+      myId: null,
+      myNickname: '',
+      isEditingWish: false,
+      galleryOpen: true,
+      shareBgWallOpen: false,
+      musicOn: false,
+      musicVol: 0.15,             // 默认 15% 极轻柔音量
+      dedAuto: true,
+      dedAutoTimer: null,
+      dedAnimId: null,
+      pollTimer: null
+    };
+
+    // =========================================================================
+    // 2. 极简暖光心灯 SVG
+    // =========================================================================
+    function lanternSVG(glow = '#EAB86B') {
+      return `
+        <svg viewBox="0 0 64 64" fill="none" class="w-full h-full">
+          <circle cx="32" cy="30" r="24" fill="${glow}" fill-opacity="0.16"/>
+          <path d="M32 10C26 20 20 26 20 35C20 42 25.4 47 32 47C38.6 47 44 42 44 35C44 26 38 20 32 10Z" fill="${glow}" fill-opacity="0.38" stroke="#C88A3B" stroke-width="1.8"/>
+          <path d="M32 18C29 24 26 28 26 34C26 38 28.7 41 32 41C35.3 41 38 38 38 34C38 28 35 24 32 18Z" fill="#FFF6E0"/>
+          <path d="M12 45C17 42 24 41 32 41C40 41 47 42 52 45C46 50 39 53 32 53C25 53 18 50 12 45Z" fill="#B56A45" fill-opacity="0.3" stroke="#B56A45" stroke-width="1.5"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3. 极轻柔温馨背景轻音乐（纯 Web Audio API，无任何颂钵音色）
+    // =========================================================================
+    let audioCtx = null;
+    let masterGain = null;
+    let musicLoop = null;
+    let padOscs = [];
+    const SCALE = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25]; // C大调五声音阶
+    const PATTERN = [0, 2, 3, 5, 4, 3, 2, 1, 0, 3, 4, 5, 7, 5, 4, 3];
+    let noteCursor = 0;
+
+    function playWarmNote(freq) {
+      if (!audioCtx || !masterGain || !state.musicOn) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const flt = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      flt.type = 'lowpass';
+      flt.frequency.setValueAtTime(900, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.22, now + 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+      osc.connect(flt);
+      flt.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start(now);
+      osc.stop(now + 3.3);
+    }
+
+    function startMusic() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+
+        if (!masterGain) {
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.0001, now);
+          masterGain.connect(audioCtx.destination);
+        }
+
+        const targetGain = state.musicVol * 0.42;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+        masterGain.gain.linearRampToValueAtTime(targetGain, now + 1.5);
+
+        // 柔和低音暖垫音
+        stopPads();
+        [130.81, 196.00].forEach(f => {
+          const osc = audioCtx.createOscillator();
+          const flt = audioCtx.createBiquadFilter();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now);
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(260, now);
+          g.gain.setValueAtTime(0.11, now);
+          osc.connect(flt);
+          flt.connect(g);
+          g.connect(masterGain);
+          osc.start(now);
+          padOscs.push(osc);
+        });
+
+        if (musicLoop) clearInterval(musicLoop);
+        playWarmNote(SCALE[PATTERN[noteCursor % PATTERN.length]]);
+        noteCursor++;
+        musicLoop = setInterval(() => {
+          if (!state.musicOn) return;
+          playWarmNote(SCALE[PATTERN[noteCursor % PATTERN.length]]);
+          noteCursor++;
+        }, 1750);
+      } catch (e) {
+        console.warn('Music init skipped:', e);
+      }
+    }
+
+    function stopPads() {
+      padOscs.forEach(o => { try { o.stop(); } catch (e) {} });
+      padOscs = [];
+    }
+
+    function stopMusic() {
+      if (musicLoop) { clearInterval(musicLoop); musicLoop = null; }
+      if (audioCtx && masterGain) {
+        const now = audioCtx.currentTime;
+        masterGain.gain.cancelScheduledValues(now);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+        masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.7);
+        setTimeout(() => { if (!state.musicOn) stopPads(); }, 750);
+      }
+    }
+
+    window.toggleMusic = () => {
+      state.musicOn = !state.musicOn;
+      document.getElementById('music-icon').textContent = state.musicOn ? '🎶' : '🎵';
+      document.getElementById('music-label').textContent = state.musicOn ? '轻音乐中' : '轻音乐';
+      if (state.musicOn) {
+        startMusic();
+        showToast('已开启温馨背景轻音乐');
+      } else {
+        stopMusic();
+      }
+    };
+
+    window.setMusicVolume = (pct) => {
+      state.musicVol = Math.max(0, Math.min(100, Number(pct))) / 100;
+      if (state.musicOn && audioCtx && masterGain) {
+        masterGain.gain.setTargetAtTime(state.musicVol * 0.42, audioCtx.currentTime, 0.08);
+      }
+    };
+
+    // =========================================================================
+    // 4. 双模式数据层（本地 localStorage 体验 + Google Apps Script 实时同步）
+    // =========================================================================
+    function getLocalDB() {
+      try {
+        const raw = localStorage.getItem(LOCAL_DB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { ok: true, stage: 1, dedicationLayer: 1, lanterns: [] };
+    }
+
+    function saveLocalDB(db) {
+      localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(db));
+      return db;
+    }
+
+    // 严格错位随机配对（绝不抽到自己）
+    function derangePair(lanterns) {
+      if (lanterns.length < 2) return;
+      const idx = lanterns.map((_, i) => i);
+      for (let i = idx.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [idx[i], idx[j]] = [idx[j], idx[i]];
+      }
+      for (let k = 0; k < idx.length; k++) {
+        lanterns[idx[k]].targetId = lanterns[idx[(k + 1) % idx.length]].id;
+      }
+    }
+
+    function runLocalAction(payload) {
+      const db = getLocalDB();
+      const now = Date.now();
+      const { action } = payload;
+
+      if (action === 'submitWish') {
+        const existing = db.lanterns.find(l => l.id === payload.id);
+        if (existing) {
+          existing.nickname = payload.nickname;
+          existing.wish = payload.wish;
+        } else {
+          db.lanterns.push({
+            id: payload.id,
+            nickname: payload.nickname,
+            wish: payload.wish,
+            targetId: '',
+            blessingText: '',
+            createdAt: now
+          });
+        }
+      } else if (action === 'setStage') {
+        const nextStage = Number(payload.stage) || 1;
+        if (nextStage === 2 && db.lanterns.length >= 2) {
+          derangePair(db.lanterns);
+        }
+        // 本地体验模式贴心辅助：进入阶段 2 或 3 时，自动为体验者生成一句温暖的回赠祝福，方便单人完整体验收卡与保存 PNG
+        if ((nextStage === 2 || nextStage === 3) && state.myId) {
+          const mine = db.lanterns.find(l => l.id === state.myId);
+          if (mine && !mine.blessingText) {
+            mine.blessingText = '随喜你这份真诚美好的新年愿心！愿新的一年里，你的每一天都从容安稳、平安欢喜，日日是好日。';
+          }
+        }
+        db.stage = nextStage;
+      } else if (action === 'setDedicationLayer') {
+        db.dedicationLayer = Number(payload.layer) || 1;
+      } else if (action === 'submitBlessing') {
+        const target = db.lanterns.find(l => l.id === payload.targetId);
+        if (target) {
+          target.blessingText = payload.blessingText;
+        }
+      } else if (action === 'seedDemo') {
+        const demos = [
+          { id: 'demo_1', nickname: '爱喝茶的猫', wish: '愿新的一年，遇事少一点急躁，多留三秒钟深呼吸。' },
+          { id: 'demo_2', nickname: '山间清风', wish: '愿自己今年少熬夜，好好照顾身体，规律作息。' },
+          { id: 'demo_3', nickname: '静水微澜', wish: '愿自己对家人多一点耐心，温柔地好好说话。' },
+          { id: 'demo_4', nickname: '一念欢喜', wish: '愿每天留出十分钟安静独处，守住内心的安稳与清明。' },
+          { id: 'demo_5', nickname: '暖阳行者', wish: '愿新的一年少一点内耗，多去看见身边细小的善意与美好。' }
+        ];
+        demos.forEach((d, i) => {
+          if (!db.lanterns.some(l => l.id === d.id)) {
+            db.lanterns.push({
+              id: d.id,
+              nickname: d.nickname,
+              wish: d.wish,
+              targetId: '',
+              blessingText: '',
+              createdAt: now - (5 - i) * 1000
+            });
+          }
+        });
+      } else if (action === 'resetAll') {
+        db.stage = 1;
+        db.dedicationLayer = 1;
+        db.lanterns = [];
+      }
+
+      return saveLocalDB(db);
+    }
+
+    async function fetchState() {
+      if (!API_URL) return getLocalDB();
+      const res = await fetch(`${API_URL}?action=getState&_t=${Date.now()}`);
+      if (!res.ok) throw new Error('Network error');
+      return await res.json();
+    }
+
+    async function sendAction(payload) {
+      if (!API_URL) {
+        const res = runLocalAction(payload);
+        applyState(res, true);
+        return res;
+      }
+      // 使用 text/plain 避免 GAS CORS 预检问题
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data && data.ok) applyState(data, true);
+      return data;
+    }
+
+    function isTyping() {
+      const tag = document.activeElement?.tagName;
+      return tag === 'INPUT' || tag === 'TEXTAREA';
+    }
+
+    function applyState(data, force = false) {
+      if (!data || !Array.isArray(data.lanterns)) return;
+      const stageChanged = Number(data.stage) !== state.stage;
+      const layerChanged = Number(data.dedicationLayer || 1) !== state.dedicationLayer;
+
+      state.stage = Number(data.stage) || 1;
+      state.dedicationLayer = Number(data.dedicationLayer) || 1;
+      state.lanterns = data.lanterns;
+
+      if (stageChanged && state.stage >= 2) state.isEditingWish = false;
+
+      if (state.view === 'screen') {
+        renderScreenView();
+      } else {
+        if (!force && isTyping() && !stageChanged && !layerChanged) {
+          const el = document.getElementById('p1-lit-count');
+          if (el) el.textContent = state.lanterns.length;
+        } else {
+          renderParticipantView();
+        }
+      }
+
+      if (state.stage === 4) {
+        updateDedicationUI();
+        ensureDedicationLoop();
+      } else {
+        stopDedicationLoop();
+      }
+    }
+
+    function startPolling() {
+      if (state.pollTimer) clearInterval(state.pollTimer);
+      state.pollTimer = setInterval(async () => {
+        try {
+          const data = await fetchState();
+          applyState(data, false);
+        } catch (e) {}
+      }, 4500);
+    }
+
+    // =========================================================================
+    // 5. 身份管理
+    // =========================================================================
+    function loadIdentity() {
+      try {
+        const raw = localStorage.getItem(LOCAL_ME_KEY);
+        if (raw) {
+          const obj = JSON.parse(raw);
+          state.myId = obj.id || null;
+          state.myNickname = obj.nickname || '';
+        }
+      } catch (e) {}
+    }
+
+    function saveIdentity(id, nickname) {
+      state.myId = id;
+      state.myNickname = nickname;
+      localStorage.setItem(LOCAL_ME_KEY, JSON.stringify({ id, nickname }));
+    }
+
+    function getMyLantern() {
+      return state.myId ? state.lanterns.find(l => l.id === state.myId) || null : null;
+    }
+
+    window.openIdentityModal = () => {
+      const list = document.getElementById('identity-list');
+      if (state.lanterns.length === 0) {
+        list.innerHTML = `<p class="text-xs text-inkSoft text-center py-4">目前还没有已点亮的心灯</p>`;
+      } else {
+        list.innerHTML = state.lanterns.map(l => `
+          <button onclick="claimIdentity('${l.id}')"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border ${l.id === state.myId ? 'border-amberCandle bg-cream' : 'border-amberCandle/15 bg-white hover:bg-cream/60'} transition flex items-center justify-between">
+            <span class="font-serif text-sm font-medium text-ink">${escapeHtml(l.nickname)}</span>
+            <span class="text-[11px] text-amberCandle">${l.id === state.myId ? '当前身份' : '选择找回'}</span>
+          </button>
+        `).join('');
+      }
+      document.getElementById('identity-modal').classList.remove('hidden');
+    };
+    window.closeIdentityModal = () => document.getElementById('identity-modal').classList.add('hidden');
+    window.claimIdentity = (id) => {
+      const found = state.lanterns.find(l => l.id === id);
+      if (found) {
+        saveIdentity(found.id, found.nickname);
+        state.isEditingWish = false;
+        closeIdentityModal();
+        renderParticipantView();
+        showToast(`已找回「${found.nickname}」的心灯`);
+      }
+    };
+    window.clearLocalIdentity = () => {
+      localStorage.removeItem(LOCAL_ME_KEY);
+      state.myId = null;
+      state.myNickname = '';
+      state.isEditingWish = false;
+      closeIdentityModal();
+      renderParticipantView();
+      showToast('已切换为新身份');
+    };
+
+    // =========================================================================
+    // 6. 参与伙伴端渲染与交互
+    // =========================================================================
+    function renderParticipantView() {
+      const stage = state.stage;
+      const mine = getMyLantern();
+
+      document.getElementById('p-identity-text').textContent = mine ? `当前身份：${mine.nickname}` : '尚未点亮心灯';
+
+      // 4 步进度条高亮
+      [1, 2, 3, 4].forEach(n => {
+        const el = document.getElementById(`p-step-${n}`);
+        const dot = el.querySelector('span');
+        if (stage === n) {
+          el.className = 'flex items-center gap-1 font-medium text-amberCandle';
+          dot.className = 'w-5 h-5 rounded-full bg-amberCandle text-white flex items-center justify-center text-[10px] shadow-sm';
+        } else if (stage > n) {
+          el.className = 'flex items-center gap-1 text-ink';
+          dot.className = 'w-5 h-5 rounded-full bg-amberCandle/25 text-ink flex items-center justify-center text-[10px]';
+        } else {
+          el.className = 'flex items-center gap-1 text-inkSoft/50';
+          dot.className = 'w-5 h-5 rounded-full bg-cream text-inkSoft/70 flex items-center justify-center text-[10px]';
+        }
+        document.getElementById(`p-panel-${n}`).classList.toggle('hidden', stage !== n);
+      });
+
+      // --- 阶段 1 ---
+      if (stage === 1) {
+        const form = document.getElementById('p1-form');
+        const lit = document.getElementById('p1-lit');
+        if (!mine || state.isEditingWish) {
+          form.classList.remove('hidden');
+          lit.classList.add('hidden');
+          if (mine && state.isEditingWish) {
+            document.getElementById('in-nickname').value = mine.nickname;
+            document.getElementById('in-wish').value = mine.wish;
+            document.getElementById('btn-light-lantern').textContent = '保存修改后的祝福';
+          } else {
+            document.getElementById('btn-light-lantern').textContent = '点亮我的心灯';
+          }
+        } else {
+          form.classList.add('hidden');
+          lit.classList.remove('hidden');
+          document.getElementById('p1-lantern-svg').innerHTML = lanternSVG();
+          document.getElementById('p1-lit-name').textContent = mine.nickname;
+          document.getElementById('p1-lit-wish').textContent = `“${mine.wish}”`;
+          document.getElementById('p1-lit-count').textContent = state.lanterns.length;
+        }
+      }
+
+      // --- 阶段 2：先看大家的心愿，再祝福随机抽到的有缘人 ---
+      if (stage === 2) {
+        const gallery = document.getElementById('p2-wish-gallery');
+        if (state.lanterns.length === 0) {
+          gallery.innerHTML = `<p class="text-xs text-inkSoft text-center py-4">大家的心愿正在汇集中……</p>`;
+        } else {
+          gallery.innerHTML = state.lanterns.map(l => `
+            <div class="flex items-start gap-2.5 bg-paper rounded-xl p-3 border border-amberCandle/15">
+              <div class="w-5 h-5 shrink-0 mt-0.5">${lanternSVG()}</div>
+              <p class="font-serif text-xs sm:text-sm text-ink leading-relaxed">“${escapeHtml(l.wish)}”</p>
+            </div>
+          `).join('');
+        }
+
+        const noPair = document.getElementById('p2-no-pair');
+        const bForm = document.getElementById('p2-bless-form');
+        const bDone = document.getElementById('p2-bless-done');
+        const target = mine && mine.targetId ? state.lanterns.find(l => l.id === mine.targetId) : null;
+
+        if (!mine || !target) {
+          noPair.classList.remove('hidden');
+          bForm.classList.add('hidden');
+          bDone.classList.add('hidden');
+        } else if (target.blessingText && target.blessingText.trim() !== '') {
+          noPair.classList.add('hidden');
+          bForm.classList.add('hidden');
+          bDone.classList.remove('hidden');
+          document.getElementById('p2-sent-text').textContent = `“${target.blessingText}”`;
+        } else {
+          noPair.classList.add('hidden');
+          bForm.classList.remove('hidden');
+          bDone.classList.add('hidden');
+          document.getElementById('p2-target-svg').innerHTML = lanternSVG();
+          document.getElementById('p2-target-wish').textContent = `“${target.wish}”`;
+        }
+      }
+
+      // --- 阶段 3：专属新年祝福卡 + 直接大组分享 ---
+      if (stage === 3) {
+        document.getElementById('p3-lantern-svg').innerHTML = lanternSVG();
+        if (mine) {
+          document.getElementById('p3-owner-name').textContent = mine.nickname;
+          document.getElementById('p3-my-wish').textContent = `“${mine.wish}”`;
+          document.getElementById('p3-received-blessing').textContent = mine.blessingText
+            ? `“${mine.blessingText}”`
+            : '有缘人正在为你写下祝福，愿你新岁心安自在，平安喜乐！';
+        } else {
+          document.getElementById('p3-owner-name').textContent = '有缘善友';
+          document.getElementById('p3-my-wish').textContent = '愿新的一年，内心柔软安稳，平安自在。';
+          document.getElementById('p3-received-blessing').textContent = '随喜你今晚的相聚，愿这份温暖陪伴你新的一年！';
+        }
+      }
+
+      // --- 阶段 4 ---
+      if (stage === 4) {
+        updateDedicationUI();
+      }
+    }
+
+    window.fillWish = (txt) => {
+      const el = document.getElementById('in-wish');
+      el.value = txt;
+      el.focus();
+    };
+    window.editMyWish = () => {
+      state.isEditingWish = true;
+      renderParticipantView();
+    };
+    window.openLateWishForm = () => {
+      document.getElementById('p-panel-2').classList.add('hidden');
+      document.getElementById('p-panel-1').classList.remove('hidden');
+      document.getElementById('p1-form').classList.remove('hidden');
+      document.getElementById('p1-lit').classList.add('hidden');
+    };
+    window.toggleWishGallery = () => {
+      state.galleryOpen = !state.galleryOpen;
+      document.getElementById('p2-wish-gallery').classList.toggle('hidden', !state.galleryOpen);
+      document.getElementById('btn-toggle-gallery').textContent = state.galleryOpen ? '收起' : '展开';
+    };
+    window.appendBlessing = (txt) => {
+      const el = document.getElementById('in-blessing');
+      const cur = el.value.trim();
+      el.value = cur ? `${cur} ${txt}` : txt;
+      el.focus();
+    };
+
+    window.submitMyWish = async () => {
+      const nickname = document.getElementById('in-nickname').value.trim();
+      const wish = document.getElementById('in-wish').value.trim();
+      if (!nickname) return showToast('请先写下你的昵称或法名');
+      if (!wish) return showToast('请写下给新一年自己的祝福');
+
+      const btn = document.getElementById('btn-light-lantern');
+      btn.disabled = true;
+      btn.textContent = '正在点亮心灯……';
+
+      try {
+        const id = state.myId || ('u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6));
+        saveIdentity(id, nickname);
+        state.isEditingWish = false;
+        await sendAction({ action: 'submitWish', id, nickname, wish });
+        showToast('🕯️ 你的心灯已点亮');
+      } catch (e) {
+        showToast('提交遇到网络波动，请再试一次');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '点亮我的心灯';
+      }
+    };
+
+    window.submitMyBlessing = async () => {
+      const mine = getMyLantern();
+      if (!mine || !mine.targetId) return;
+      const blessingText = document.getElementById('in-blessing').value.trim();
+      if (!blessingText) return showToast('请写下一句温暖的祝福吧');
+
+      const btn = document.getElementById('btn-send-blessing');
+      btn.disabled = true;
+      btn.textContent = '正在送出祝福……';
+
+      try {
+        await sendAction({ action: 'submitBlessing', targetId: mine.targetId, blessingText });
+        document.getElementById('in-blessing').value = '';
+        showToast('✨ 祝福已温柔送达');
+      } catch (e) {
+        showToast('送出失败，请稍后重试');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '送出这份祝福';
+      }
+    };
+
+    // =========================================================================
+    // 7. 视角切换与大屏渲染
+    // =========================================================================
+    window.switchView = (v) => {
+      if (IS_JOIN_MODE) v = 'participant';
+      state.view = v;
+
+      const pView = document.getElementById('view-participant');
+      const sView = document.getElementById('view-screen');
+      const tabP = document.getElementById('tab-participant');
+      const tabS = document.getElementById('tab-screen');
+      const nav = document.getElementById('top-nav');
+      const title = document.getElementById('nav-title');
+      const status = document.getElementById('nav-status');
+      const musicBar = document.getElementById('music-bar');
+
+      if (v === 'participant') {
+        pView.classList.remove('hidden');
+        sView.classList.add('hidden');
+        tabP.className = 'px-2.5 sm:px-3 py-1 rounded-full font-medium transition-all bg-amberCandle text-white shadow-sm';
+        tabS.className = 'px-2.5 sm:px-3 py-1 rounded-full font-medium transition-all text-inkSoft hover:text-ink';
+        nav.className = 'sticky top-0 z-40 backdrop-blur-md bg-paper/90 border-b border-amberCandle/15 transition-colors duration-500';
+        title.className = 'font-serif font-semibold text-sm sm:text-base text-ink truncate leading-tight';
+        status.className = 'text-[10px] sm:text-[11px] text-inkSoft truncate';
+        musicBar.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-amberCandle/20 bg-white/70 text-inkSoft text-xs';
+        renderParticipantView();
+      } else {
+        pView.classList.add('hidden');
+        sView.classList.remove('hidden');
+        tabS.className = 'px-2.5 sm:px-3 py-1 rounded-full font-medium transition-all bg-amberCandle text-white shadow-sm';
+        tabP.className = 'px-2.5 sm:px-3 py-1 rounded-full font-medium transition-all text-paper/75 hover:text-white';
+        nav.className = 'sticky top-0 z-40 backdrop-blur-md bg-[#221B15]/92 border-b border-amberGlow/15 transition-colors duration-500';
+        title.className = 'font-serif font-semibold text-sm sm:text-base text-amberGlow truncate leading-tight';
+        status.className = 'text-[10px] sm:text-[11px] text-paper/60 truncate';
+        musicBar.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-amberGlow/25 bg-white/10 text-paper/85 text-xs';
+        renderScreenView();
+      }
+
+      if (state.stage === 4) {
+        setTimeout(ensureDedicationLoop, 60);
+      }
+    };
+
+    function renderScreenView() {
+      const titles = {
+        1: ['阶段一 · 静心：写给自己的祝福', '先做三次深呼吸，写下新一年送给自己的一个具体祝福'],
+        2: ['阶段二 · 结缘：随机写给别人的祝福', '先看看大家今年的心愿，再为随机结缘的有缘人送上一份暖意'],
+        3: ['阶段三 · 领受：直接大组分享', '大家围坐一起，轮流分享心愿与收到祝福时的触动'],
+        4: ['阶段四 · 聚灯：圆满回向', '把今晚的温暖，从自己缓缓散播到身边伙伴、家人与全世界']
+      };
+      document.getElementById('screen-stage-title').textContent = titles[state.stage][0];
+      document.getElementById('screen-stage-desc').textContent = titles[state.stage][1];
+
+      // 控场栏按钮高亮
+      [1, 2, 3].forEach(n => {
+        const b = document.getElementById(`host-s${n}`);
+        b.className = state.stage === n
+          ? 'px-3 py-1.5 rounded-xl text-xs font-medium bg-amberCandle text-white shadow-sm transition'
+          : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-white/8 text-paper/85 hover:bg-white/15 transition';
+      });
+
+      const total = state.lanterns.length;
+      const blessed = state.lanterns.filter(l => l.blessingText && l.blessingText.trim() !== '').length;
+      document.getElementById('stat-lit').textContent = total;
+      document.getElementById('stat-blessed').textContent = `${blessed} / ${total}`;
+
+      const wallWrap = document.getElementById('screen-wall-wrap');
+      const shareWrap = document.getElementById('screen-share-wrap');
+      const dedWrap = document.getElementById('screen-dedication-wrap');
+
+      wallWrap.classList.toggle('hidden', state.stage > 2);
+      shareWrap.classList.toggle('hidden', state.stage !== 3);
+      dedWrap.classList.toggle('hidden', state.stage !== 4);
+
+      // 阶段 1 & 2 渲染心灯墙（匿名展示心愿，柔和发光）
+      if (state.stage <= 2) {
+        const empty = document.getElementById('screen-empty');
+        const grid = document.getElementById('screen-lantern-grid');
+        if (total === 0) {
+          empty.classList.remove('hidden');
+          grid.innerHTML = '';
+        } else {
+          empty.classList.add('hidden');
+          const sorted = [...state.lanterns].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          grid.innerHTML = sorted.map((l, idx) => {
+            const hasBless = l.blessingText && l.blessingText.trim() !== '';
+            const delay = (idx % 6) * 0.45;
+            return `
+              <div style="animation-delay:${delay}s"
+                class="animate-float bg-nightCard/90 rounded-3xl p-5 border border-amberGlow/22 shadow-[0_8px_24px_rgba(0,0,0,0.3)]">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 animate-candle">${lanternSVG()}</div>
+                    <span class="font-serif text-xs text-amberGlow/90">${state.stage === 1 ? escapeHtml(l.nickname) : '一盏心灯'}</span>
+                  </div>
+                  ${hasBless
+                    ? `<span class="px-2 py-0.5 rounded-full bg-terracotta/25 text-amberGlow text-[10px] border border-terracotta/40">✨ 已收祝福</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-white/8 text-paper/60 text-[10px]">🕯️ 已点亮</span>`
+                  }
+                </div>
+                <p class="font-serif text-paper/90 text-sm leading-relaxed">“${escapeHtml(l.wish)}”</p>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // 阶段 3 渲染大组分享
+      if (state.stage === 3) {
+        document.getElementById('screen-share-svg').innerHTML = lanternSVG();
+        const bgWall = document.getElementById('screen-share-bg-wall');
+        bgWall.innerHTML = state.lanterns.map(l => `
+          <div class="bg-nightCard/70 rounded-2xl p-3 border border-amberGlow/15 text-left">
+            <p class="font-serif text-xs text-paper/80 line-clamp-2">“${escapeHtml(l.wish)}”</p>
+          </div>
+        `).join('');
+      }
+
+      // 阶段 4 渲染回向
+      if (state.stage === 4) {
+        updateDedicationUI();
+      }
+    }
+
+    window.toggleShareBgWall = () => {
+      state.shareBgWallOpen = !state.shareBgWallOpen;
+      document.getElementById('screen-share-bg-wall').classList.toggle('hidden', !state.shareBgWallOpen);
+      document.getElementById('btn-share-bg').textContent = state.shareBgWallOpen ? '🕯️ 隐藏背景心灯墙' : '🕯️ 显示背景心灯墙';
+    };
+
+    window.hostSetStage = async (s) => {
+      if (s === 2 && state.lanterns.length < 2) {
+        showToast('至少需要 2 盏心灯才能随机结缘配对哦');
+        return;
+      }
+      try {
+        await sendAction({ action: 'setStage', stage: s });
+        showToast(s === 2 ? '✨ 已完成随机配对，伙伴端已同步进入互祝阶段' : `已切换至阶段 ${s}`);
+      } catch (e) {
+        showToast('切换失败，请重试');
+      }
+    };
+
+    window.hostSeedDemo = async () => {
+      try {
+        await sendAction({ action: 'seedDemo' });
+        showToast('🌱 已填入 5 盏体验心灯');
+      } catch (e) {
+        showToast('填入失败');
+      }
+    };
+
+    window.openResetModal = () => document.getElementById('reset-modal').classList.remove('hidden');
+    window.closeResetModal = () => document.getElementById('reset-modal').classList.add('hidden');
+    window.confirmResetAll = async () => {
+      closeResetModal();
+      try {
+        await sendAction({ action: 'resetAll' });
+        showToast('已清空重置，回到阶段一');
+      } catch (e) {
+        showToast('清空失败，请重试');
+      }
+    };
+
+    // =========================================================================
+    // 8. 阶段四：从自己散播到全世界的 4 层具体化回向动画
+    // =========================================================================
+    const DED_LAYERS = {
+      1: { badge: '第一层 · 自己', text: '先安顿好自己 · 愿我内心柔软安稳' },
+      2: { badge: '第二层 · 身边伙伴', text: '传给身边伙伴 · 愿今日同行善友平安欢喜' },
+      3: { badge: '第三层 · 家人与亲友', text: '送给家人亲友 · 愿所爱之人健康无忧' },
+      4: { badge: '第四层 · 全世界与一切众生', text: '散播到全世界 · 愿这份善意流向每个角落，一切众生平安吉祥' }
+    };
+
+    let dedTime = 0;
+    let dedParticles = Array.from({ length: 54 }, () => ({
+      angle: Math.random() * Math.PI * 2,
+      dist: 15 + Math.random() * 170,
+      speed: 0.22 + Math.random() * 0.35,
+      size: 1.2 + Math.random() * 2.1,
+      alpha: 0.35 + Math.random() * 0.6
+    }));
+
+    window.hostSetDedicationLayer = async (layer) => {
+      try {
+        await sendAction({ action: 'setDedicationLayer', layer });
+      } catch (e) {
+        state.dedicationLayer = layer;
+        updateDedicationUI();
+      }
+    };
+
+    window.selectDedicationLayer = (layer) => {
+      if (!API_URL) {
+        hostSetDedicationLayer(layer);
+      } else {
+        state.dedicationLayer = layer;
+        updateDedicationUI();
+      }
+    };
+
+    window.toggleDedicationAuto = () => {
+      state.dedAuto = !state.dedAuto;
+      updateDedicationUI();
+      if (state.dedAuto) startDedAutoTimer();
+      else if (state.dedAutoTimer) clearInterval(state.dedAutoTimer);
+    };
+
+    function startDedAutoTimer() {
+      if (state.dedAutoTimer) clearInterval(state.dedAutoTimer);
+      state.dedAutoTimer = setInterval(() => {
+        if (!state.dedAuto || state.stage !== 4) return;
+        const next = state.dedicationLayer < 4 ? state.dedicationLayer + 1 : 4;
+        if (next !== state.dedicationLayer) {
+          if (state.view === 'screen') hostSetDedicationLayer(next);
+          else { state.dedicationLayer = next; updateDedicationUI(); }
+        } else {
+          state.dedAuto = false;
+          updateDedicationUI();
+          clearInterval(state.dedAutoTimer);
+        }
+      }, 9000);
+    }
+
+    function updateDedicationUI() {
+      const info = DED_LAYERS[state.dedicationLayer] || DED_LAYERS[1];
+      ['p4', 's4'].forEach(prefix => {
+        const b = document.getElementById(`${prefix}-ded-badge`);
+        const t = document.getElementById(`${prefix}-ded-text`);
+        if (b) b.textContent = info.badge;
+        if (t) t.textContent = info.text;
+        [1, 2, 3, 4].forEach(n => {
+          const btn = document.getElementById(`${prefix}-btn-${n}`);
+          if (!btn) return;
+          const active = state.dedicationLayer === n;
+          btn.className = prefix === 'p4'
+            ? (active ? 'px-2.5 py-1 rounded-full text-[11px] bg-amberCandle text-white transition' : 'px-2.5 py-1 rounded-full text-[11px] bg-white/10 text-paper/80 transition')
+            : (active ? 'px-3.5 py-1.5 rounded-full text-xs bg-amberCandle text-white shadow-sm transition' : 'px-3.5 py-1.5 rounded-full text-xs bg-white/10 text-paper/80 hover:bg-white/20 transition');
+        });
+      });
+
+      const autoBtn = document.getElementById('btn-ded-auto');
+      if (autoBtn) autoBtn.textContent = state.dedAuto ? '⏸ 自动播放扩散' : '▶ 自动播放扩散';
+    }
+
+    function drawDedicationToCanvas(canvas) {
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const W = rect.width;
+      const H = rect.height;
+      if (canvas.width !== Math.round(W * dpr) || canvas.height !== Math.round(H * dpr)) {
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      const cx = W / 2;
+      const cy = H / 2;
+      const baseR = Math.min(W, H) * 0.36;
+      const layer = state.dedicationLayer;
+      const breathe = 1 + Math.sin(dedTime * 1.6) * 0.07;
+
+      // 第 4 层：极简暖金地球轮廓与向外散播的星光粒子
+      if (layer >= 4) {
+        const gR = baseR * 1.06;
+        const gGlow = ctx.createRadialGradient(cx, cy, gR * 0.65, cx, cy, gR * 1.48);
+        gGlow.addColorStop(0, 'rgba(234, 184, 107, 0.22)');
+        gGlow.addColorStop(1, 'rgba(234, 184, 107, 0)');
+        ctx.fillStyle = gGlow;
+        ctx.beginPath();
+        ctx.arc(cx, cy, gR * 1.48, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 地球外圆
+        ctx.strokeStyle = 'rgba(234, 184, 107, 0.6)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, gR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 缓慢旋转的经线
+        ctx.strokeStyle = 'rgba(234, 184, 107, 0.26)';
+        ctx.lineWidth = 1;
+        for (let i = -2; i <= 2; i++) {
+          const rx = Math.abs(Math.sin(dedTime * 0.22 + i * 0.62)) * gR;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, Math.max(3, rx), gR, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        // 纬线
+        [-0.48, 0, 0.48].forEach(off => {
+          const y = cy + off * gR;
+          const hw = Math.sqrt(Math.max(0, gR * gR - (off * gR) ** 2));
+          ctx.beginPath();
+          ctx.ellipse(cx, y, hw, hw * 0.16, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        // 向世界散播的暖光粒子
+        dedParticles.forEach(p => {
+          p.dist += p.speed * 0.55;
+          p.angle += 0.0025;
+          if (p.dist > gR * 1.32) p.dist = 14;
+          const px = cx + Math.cos(p.angle) * p.dist;
+          const py = cy + Math.sin(p.angle) * p.dist;
+          const fade = Math.max(0, 1 - p.dist / (gR * 1.38));
+          ctx.fillStyle = `rgba(255, 246, 224, ${p.alpha * fade})`;
+          ctx.beginPath();
+          ctx.arc(px, py, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // 第 3 层：家人与亲友（更宽的金色光环 + 温暖家园光点）
+      if (layer >= 3) {
+        const famR = baseR * 0.88;
+        ctx.strokeStyle = 'rgba(234, 184, 107, 0.25)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([4, 5]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, famR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const famCount = 10;
+        for (let i = 0; i < famCount; i++) {
+          const ang = (i / famCount) * Math.PI * 2 - dedTime * 0.05;
+          const fx = cx + Math.cos(ang) * famR;
+          const fy = cy + Math.sin(ang) * famR;
+          const fg = ctx.createRadialGradient(fx, fy, 1, fx, fy, 11);
+          fg.addColorStop(0, 'rgba(255, 246, 224, 0.92)');
+          fg.addColorStop(0.5, 'rgba(200, 138, 59, 0.42)');
+          fg.addColorStop(1, 'rgba(200, 138, 59, 0)');
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.arc(fx, fy, 11, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 第 2 层：身边伙伴（一圈相连的团队心灯）
+      if (layer >= 2) {
+        const teamR = baseR * 0.54;
+        ctx.strokeStyle = 'rgba(234, 184, 107, 0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, teamR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const teamCount = Math.max(6, Math.min(10, state.lanterns.length || 8));
+        for (let i = 0; i < teamCount; i++) {
+          const ang = (i / teamCount) * Math.PI * 2 + dedTime * 0.07;
+          const tx = cx + Math.cos(ang) * teamR;
+          const ty = cy + Math.sin(ang) * teamR;
+
+          ctx.strokeStyle = 'rgba(234, 184, 107, 0.24)';
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+
+          const tg = ctx.createRadialGradient(tx, ty, 1, tx, ty, 12);
+          tg.addColorStop(0, 'rgba(255, 246, 224, 0.95)');
+          tg.addColorStop(0.5, 'rgba(234, 184, 107, 0.48)');
+          tg.addColorStop(1, 'rgba(234, 184, 107, 0)');
+          ctx.fillStyle = tg;
+          ctx.beginPath();
+          ctx.arc(tx, ty, 12, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 第 1 层：正中央温暖呼吸的自心灯
+      const coreR = (layer === 1 ? 36 : 26) * breathe;
+      const cGlow = ctx.createRadialGradient(cx, cy, 3, cx, cy, coreR * 2.1);
+      cGlow.addColorStop(0, 'rgba(255, 249, 232, 0.98)');
+      cGlow.addColorStop(0.38, 'rgba(234, 184, 107, 0.62)');
+      cGlow.addColorStop(1, 'rgba(200, 138, 59, 0)');
+      ctx.fillStyle = cGlow;
+      ctx.beginPath();
+      ctx.arc(cx, cy, coreR * 2.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#FFFDF5';
+      ctx.beginPath();
+      ctx.arc(cx, cy, (layer === 1 ? 9 : 6.5) * breathe, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function ensureDedicationLoop() {
+      if (state.dedAuto && !state.dedAutoTimer) startDedAutoTimer();
+      if (state.dedAnimId) return;
+      function tick() {
+        dedTime += 0.016;
+        if (state.stage === 4) {
+          const canvas = state.view === 'screen'
+            ? document.getElementById('screen-dedication-canvas')
+            : document.getElementById('p4-dedication-canvas');
+          drawDedicationToCanvas(canvas);
+          state.dedAnimId = requestAnimationFrame(tick);
+        } else {
+          state.dedAnimId = null;
+        }
+      }
+      state.dedAnimId = requestAnimationFrame(tick);
+    }
+
+    function stopDedicationLoop() {
+      if (state.dedAnimId) { cancelAnimationFrame(state.dedAnimId); state.dedAnimId = null; }
+      if (state.dedAutoTimer) { clearInterval(state.dedAutoTimer); state.dedAutoTimer = null; }
+    }
+
+    // =========================================================================
+    // 9. 高清导出新年祝福卡 PNG
+    // =========================================================================
+    window.downloadBlessingCardPNG = () => {
+      const mine = getMyLantern();
+      const canvas = document.getElementById('export-png-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, '#FDF9F2');
+      bg.addColorStop(1, '#F6EFE2');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const glow = ctx.createRadialGradient(W / 2, 240, 20, W / 2, 240, 300);
+      glow.addColorStop(0, 'rgba(234, 184, 107, 0.25)');
+      glow.addColorStop(1, 'rgba(234, 184, 107, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, 560);
+
+      ctx.strokeStyle = 'rgba(200, 138, 59, 0.42)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(48, 48, W - 96, H - 96);
+      ctx.strokeStyle = 'rgba(200, 138, 59, 0.16)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(64, 64, W - 128, H - 128);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#C88A3B';
+      ctx.font = '600 32px "Noto Serif SC", serif';
+      ctx.fillText('一 盏 心 灯 · 共 愿 新 岁', W / 2, 145);
+
+      // 简约心灯
+      ctx.save();
+      ctx.translate(W / 2, 245);
+      ctx.fillStyle = 'rgba(234, 184, 107, 0.36)';
+      ctx.strokeStyle = '#C88A3B';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, -60);
+      ctx.bezierCurveTo(42, -14, 42, 38, 0, 52);
+      ctx.bezierCurveTo(-42, 38, -42, -14, 0, -60);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#FFF6E0';
+      ctx.beginPath();
+      ctx.arc(0, 4, 13, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const ownerName = mine ? mine.nickname : '有缘善友';
+      const myWish = mine ? mine.wish : '愿新的一年，内心柔软安稳，平安自在。';
+      const blessing = (mine && mine.blessingText) ? mine.blessingText : '随喜你的好愿，愿新的一年平安喜乐，心灯常明！';
+
+      ctx.fillStyle = '#3D3128';
+      ctx.font = '600 44px "Noto Serif SC", serif';
+      ctx.fillText(ownerName, W / 2, 365);
+
+      function drawWrapped(text, x, y, maxW, lineH, font, color) {
+        ctx.font = font;
+        ctx.fillStyle = color;
+        ctx.textAlign = 'left';
+        let line = '';
+        let curY = y;
+        for (let i = 0; i < text.length; i++) {
+          const test = line + text[i];
+          if (ctx.measureText(test).width > maxW && line.length > 0) {
+            ctx.fillText(line, x, curY);
+            line = text[i];
+            curY += lineH;
+          } else {
+            line = test;
+          }
+        }
+        if (line) ctx.fillText(line, x, curY);
+      }
+
+      // 我的愿心框
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.strokeStyle = 'rgba(200, 138, 59, 0.25)';
+      ctx.lineWidth = 2;
+      roundRect(ctx, 110, 420, W - 220, 320, 26);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#7A685A';
+      ctx.font = '500 28px "Noto Sans SC", sans-serif';
+      ctx.fillText('✦ 我写给自己的祝福', 155, 485);
+      drawWrapped(`“${myWish}”`, 155, 550, W - 310, 56, '400 38px "Noto Serif SC", serif', '#3D3128');
+
+      // 分隔
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#B56A45';
+      ctx.font = '500 28px "Noto Serif SC", serif';
+      ctx.fillText('── 🪷 有 缘 人 送 我 的 祝 福 ──', W / 2, 820);
+
+      // 收到的祝福框
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+      ctx.strokeStyle = 'rgba(181, 106, 69, 0.35)';
+      roundRect(ctx, 110, 870, W - 220, 400, 26);
+      ctx.fill();
+      ctx.stroke();
+
+      drawWrapped(`“${blessing}”`, 155, 960, W - 310, 58, '400 38px "Noto Serif SC", serif', '#3D3128');
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#7A685A';
+      ctx.font = '400 26px "Noto Serif SC", serif';
+      ctx.fillText('愿新岁平安自在 · 心灯常明', W / 2, 1405);
+
+      const link = document.createElement('a');
+      link.download = `新年祝福卡-${ownerName}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('💾 祝福卡图片已保存');
+    };
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    // =========================================================================
+    // 10. 现场扫码加入 & Google Apps Script 后端代码弹窗
+    // =========================================================================
+    function getJoinUrl() {
+      return window.location.origin + window.location.pathname + '?mode=join';
+    }
+
+    window.openQrModal = () => {
+      const url = getJoinUrl();
+      document.getElementById('qr-link-text').textContent = url;
+      const box = document.getElementById('qr-box');
+      box.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        try {
+          new QRCode(box, { text: url, width: 200, height: 200, colorDark: '#3D3128', colorLight: '#FFFFFF' });
+        } catch (e) {
+          box.innerHTML = '<p class="text-xs text-inkSoft p-4">请复制下方链接分享</p>';
+        }
+      } else {
+        box.innerHTML = '<p class="text-xs text-inkSoft p-4">请复制下方链接分享</p>';
+      }
+      document.getElementById('qr-modal').classList.remove('hidden');
+    };
+    window.closeQrModal = () => document.getElementById('qr-modal').classList.add('hidden');
+    window.copyJoinLink = () => copyText(getJoinUrl(), '已复制参与链接');
+
+    const GAS_CODE = `// 一盏心灯 · 共愿新岁 — Google Apps Script (Code.gs)
+// 自动创建 Lanterns 和 Config 两个工作表，支持多人实时同步与严格错位随机配对
+
+function getSheets_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let config = ss.getSheetByName('Config');
+  if (!config) {
+    config = ss.insertSheet('Config');
+    config.getRange('A1:B2').setValues([['stage', 1], ['dedicationLayer', 1]]);
+  }
+  let lanterns = ss.getSheetByName('Lanterns');
+  if (!lanterns) {
+    lanterns = ss.insertSheet('Lanterns');
+    lanterns.appendRow(['id', 'nickname', 'wish', 'targetId', 'blessingText', 'createdAt']);
+  }
+  return { config, lanterns };
+}
+
+function readState_() {
+  const { config, lanterns } = getSheets_();
+  const stage = Number(config.getRange('B1').getValue()) || 1;
+  const dedicationLayer = Number(config.getRange('B2').getValue()) || 1;
+  const rows = lanterns.getDataRange().getValues();
+  const list = [];
+  for (let i = 1; i < rows.length; i++) {
+    const r = rows[i];
+    if (!r[0]) continue;
+    list.push({
+      id: String(r[0]),
+      nickname: String(r[1] || ''),
+      wish: String(r[2] || ''),
+      targetId: String(r[3] || ''),
+      blessingText: String(r[4] || ''),
+      createdAt: Number(r[5]) || 0
+    });
+  }
+  return { ok: true, stage: stage, dedicationLayer: dedicationLayer, lanterns: list };
+}
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  return jsonOut_(readState_());
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const payload = JSON.parse(e.postData.contents || '{}');
+    const { config, lanterns } = getSheets_();
+    const rows = lanterns.getDataRange().getValues();
+    const action = payload.action;
+    const now = Date.now();
+
+    if (action === 'submitWish') {
+      let foundRow = -1;
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]) === String(payload.id)) { foundRow = i + 1; break; }
+      }
+      if (foundRow > 0) {
+        lanterns.getRange(foundRow, 2, 1, 2).setValues([[payload.nickname, payload.wish]]);
+      } else {
+        lanterns.appendRow([payload.id, payload.nickname, payload.wish, '', '', now]);
+      }
+    } else if (action === 'setStage') {
+      const nextStage = Number(payload.stage) || 1;
+      if (nextStage === 2 && rows.length - 1 >= 2) {
+        // 严格错位随机配对（绝不抽到自己）
+        const idxs = [];
+        for (let i = 1; i < rows.length; i++) idxs.push(i);
+        for (let i = idxs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = idxs[i]; idxs[i] = idxs[j]; idxs[j] = tmp;
+        }
+        for (let k = 0; k < idxs.length; k++) {
+          const curIdx = idxs[k];
+          const nxtIdx = idxs[(k + 1) % idxs.length];
+          lanterns.getRange(curIdx + 1, 4).setValue(String(rows[nxtIdx][0]));
+        }
+      }
+      config.getRange('B1').setValue(nextStage);
+    } else if (action === 'setDedicationLayer') {
+      config.getRange('B2').setValue(Number(payload.layer) || 1);
+    } else if (action === 'submitBlessing') {
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]) === String(payload.targetId)) {
+          lanterns.getRange(i + 1, 5).setValue(payload.blessingText);
+          break;
+        }
+      }
+    } else if (action === 'seedDemo') {
+      const demos = [
+        ['demo_1', '爱喝茶的猫', '愿新的一年，遇事少一点急躁，多留三秒钟深呼吸。'],
+        ['demo_2', '山间清风', '愿自己今年少熬夜，好好照顾身体，规律作息。'],
+        ['demo_3', '静水微澜', '愿自己对家人多一点耐心，温柔地好好说话。'],
+        ['demo_4', '一念欢喜', '愿每天留出十分钟安静独处，守住内心的安稳与清明。'],
+        ['demo_5', '暖阳行者', '愿新的一年少一点内耗，多去看见身边细小的善意与美好。']
+      ];
+      const existing = rows.map(r => String(r[0]));
+      demos.forEach((d, idx) => {
+        if (existing.indexOf(d[0]) === -1) {
+          lanterns.appendRow([d[0], d[1], d[2], '', '', now - (5 - idx) * 1000]);
+        }
+      });
+    } else if (action === 'resetAll') {
+      if (lanterns.getLastRow() > 1) lanterns.deleteRows(2, lanterns.getLastRow() - 1);
+      config.getRange('B1').setValue(1);
+      config.getRange('B2').setValue(1);
+    }
+
+    return jsonOut_(readState_());
+  } finally {
+    lock.releaseLock();
+  }
+}`;
+
+    window.openGasModal = () => {
+      document.getElementById('gas-script-box').value = GAS_CODE;
+      document.getElementById('gas-modal').classList.remove('hidden');
+    };
+    window.closeGasModal = () => document.getElementById('gas-modal').classList.add('hidden');
+    window.copyGasScript = () => copyText(GAS_CODE, '已复制 Google Apps Script 脚本');
+
+    // =========================================================================
+    // 11. 通用工具与启动
+    // =========================================================================
+    function showToast(msg) {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-full bg-ink/90 text-paper text-xs tracking-wide shadow-lg backdrop-blur-md animate-fade-up';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.35s';
+        setTimeout(() => el.remove(), 380);
+      }, 2400);
+    }
+
+    function copyText(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMsg || '已复制');
+      } catch (e) {
+        showToast('请手动复制');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    async function init() {
+      loadIdentity();
+      document.getElementById('nav-status').textContent = API_URL ? '☁️ 已连接 Google 表格' : '🌿 本地体验模式';
+      if (IS_JOIN_MODE) {
+        document.getElementById('view-switcher').classList.add('hidden');
+      }
+
+      try {
+        const data = await fetchState();
+        applyState(data, true);
+      } catch (e) {
+        showToast('初次同步稍慢，正在重试……');
+      }
+
+      switchView('participant');
+      startPolling();
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
